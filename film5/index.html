@@ -156,13 +156,14 @@ function rS7(t){const on=t>=39.3&&t<43.7;show(SCN('S7'),on);if(!on)return;SCN('S
 function buildS8(){const S=SCN('S8');V.cn=mk('div','a',S,'left:0;top:0;width:1512px;height:760px;border-radius:24px;overflow:hidden;background:#1C1C1C;box-shadow:0 60px 120px rgba(60,45,10,.3);transform-origin:0 0');
  cropAt(V.cn,'goal_connections',0,0,1512,252,1512,1054,0,0);cropAt(V.cn,'goal_connections',0,252,296,508,1512,1054,0,252);V.cr=[0,1,2,3].map(k=>cropAt(V.cn,'goal_connections',328,434+73*k,1152,73,1512,1054,328,272+73*k));
  V.chl=[0,2].map(k=>mk('div','row-hl',V.cn,`left:322px;top:${266+73*k}px;width:1164px;height:85px`));
+ V.wash=mk('div','a',V.cn,'inset:0;backdrop-filter:blur(3.5px);background:rgba(250,249,246,.84)');V.lift=[0,2].map(k=>{const e=cropAt(V.cn,'goal_connections',328,434+73*k,1152,73,1512,1054,328,272+73*k);e.style.cssText+=';border:2px solid #D3AF37;border-radius:10px;box-shadow:0 26px 60px rgba(40,30,5,.30);transform-origin:50% 50%';return e;});
  V.orb=['a1','a4','a5'].map(n=>mk('div','a',S,`width:150px;height:150px;border-radius:50%;background:url(assets/av2/${n}.jpg) center/cover;box-shadow:0 0 0 8px #fff,0 30px 60px rgba(60,45,10,.25)`));
  V.k8=[['Tracked.'],['Organised.'],['Moving forward.']].map((w,i)=>kin(S,[[w[0],i==2?GOLD:null]],0,110,'#1C1C1C'));}
 const CAM8=[[43.3,{x:756,y:380,s:.92}],[44.6,{x:756,y:380,s:1.0}],[45.6,{x:640,y:330,s:2.75}],[46.6,{x:640,y:400,s:2.75}],[47.2,{x:756,y:380,s:.9}]];
 function rS8(t){const on=t>=43.3&&t<51.2;show(SCN('S8'),on);if(!on)return;SCN('S8').style.opacity=tw(t,43.3,43.6,x=>x)*(1-tw(t,50.85,51.2,x=>x));
  const c=track(t,CAM8);const e=pop(t,43.35,.6),away=tw(t,47.0,47.7,EIO);V.cn.style.transform=`translate(${960-c.x*c.s - away*560}px,${540-c.y*c.s+lr(260,0,e)}px) scale(${c.s*lr(.85,1,e)*lr(1,.55,away)})`;
  V.cr.forEach((r,k)=>{const a=pop(t,44.0+k*.15,.55);r.style.opacity=cl(a*1.5);r.style.transform=`translateY(${lr(30,0,a)}px)`;});
- V.chl.forEach((h,k)=>{const a=pop(t,45.5+k*.55,.45);h.style.opacity=cl(a*1.5)*(1-away);h.style.transform=`scale(${lr(1.05,1,a)})`;});
+ V.chl.forEach(h=>h.style.opacity=0);const zo=1-tw(t,46.8,47.2,x=>x);V.wash.style.opacity=tw(t,45.2,45.8,EIO)*zo;V.lift.forEach((e,k)=>{const a=pop(t,45.45+k*.35,.55)*zo;e.style.opacity=cl(a*1.6);e.style.transform=`scale(${lr(1,1.07,a)}) translateY(${lr(0,-6,a)}px)`;});
  V.orb.forEach((o,i)=>{const a=pop(t,47.3+i*.18,.6);const ang=-.9+i*.9+t*.25;o.style.left=(1080+i*190)+'px';o.style.top=lr(960,800,a)+'px';o.style.opacity=cl(a*1.5);o.style.transform=`scale(${lr(.3,1,a)})`;});
  V.k8.forEach((d,i)=>{d.style.top=(300+i*160)+'px';d.style.left='1060px';d.style.right='auto';d.style.textAlign='left';kinT(d,t,47.5+i*.8,50.7);});}
 // ---------- S9 events: colourful bento posters in three vertical carousels ----------
