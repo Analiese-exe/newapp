@@ -1,8 +1,8 @@
 # PineLeap launch film v5: narration script
 
-Voice: Kokoro `af_heart`. Music: berrydeep retro quirky fun upbeat. Mix at -14 LUFS. Runtime 61.5 s.
+Voice: Kokoro `af_heart`. Music: berrydeep retro quirky fun upbeat. Mix at -14 LUFS. Runtime 63.5 s.
 
-**0:00.4 | Opening: founder with scattered follow-ups** (8.3s)  
+**0:00.4 | Opening (V3 style): founder with follow-up cards, 3D swirl into a gold spark** (8.3s)  
 Struggling to remember everyone you met at an event, trying to gather all your stakeholders in one place, or chasing down scattered documents and links?
 
 **0:09.4 | Logo: cards collapse into the leaf, tick lands, wordmark mask sweep** (4.0s)  
@@ -20,14 +20,14 @@ You can share all your documents, links, files, and videos, and even book meetin
 **0:31.3 | One link. One QR code. → They see what you choose. (guest screens)** (9.5s)  
 Share any step instantly, with a single link or QR code. At the event, just show one QR code. They scan, and see exactly what you want them to see.
 
-**0:41.3 | Booking** (3.6s)  
+**0:41.6 | Booking: desktop booking → Book meeting → confirmed on mobile (check + confetti)** (3.6s)  
 Anyone you share with can book a meeting in seconds, right in the moment.
 
-**0:45.5 | Connections** (7.0s)  
+**0:47.5 | Connections** (7.0s)  
 Every person who engages automatically becomes a connection. Tracked, organised, and moving forward, in one place.
 
-**0:53.0 | Events** (2.9s)  
+**0:55.0 | Events** (2.9s)  
 Find the events worth your time, and walk in prepared.
 
-**0:56.6 | End card** (2.5s)  
+**0:58.6 | End card** (2.5s)  
 PineLeap. Move every relationship forward.
