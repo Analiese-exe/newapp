@@ -17,6 +17,10 @@ if C.get('voseg'):
         y=x[int(a0*SR):int(a1*SR)].copy()*g; y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f); i=int(at*SR); y=y[:N-i]; vo[i:i+len(y)]+=y; act[i:i+len(y)]=1
 a=np.exp(-2*np.pi*4/SR); duck=1-0.5*np.clip(lfilter([1-a],[1,-a],act),0,1)
 fx=np.zeros(N,np.float32)
+if C.get('sfxFilm'):
+    from scipy.interpolate import PchipInterpolator
+    W=np.array(C['warp']); tt=np.linspace(0,D,20000); ff=PchipInterpolator(W[:,0],W[:,1])(tt)
+    f2t=lambda v:float(np.interp(v,ff,tt)); C['whoosh']=[f2t(v) for v in C['whoosh']]; C['pop']=[f2t(v) for v in C['pop']]
 def bn(n,lo,hi): return sosfilt(butter(2,[lo,hi],btype='band',fs=SR,output='sos'),rng.standard_normal(n)).astype(np.float32)
 for t in C['whoosh']:
     n=int(.55*SR); x=bn(n,500,6000)*np.sin(np.linspace(0,np.pi,n))**2; i=int((t-.3)*SR); fx[i:i+n]+=x[:N-i]*.18
