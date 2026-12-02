@@ -8,8 +8,8 @@ Struggling to remember everyone you met at an event, trying to gather all your s
 **0:09.6 | Logo: cards collapse into the leaf, tick lands, wordmark mask sweep** (4.0s)  
 Meet PineLeap, the world's first relationship acceleration platform.
 
-**0:13.8 | Goals · Connections · Events cards** (5.6s)  
-Set goals you can share. Turn every interaction into a connection, and discover the events that match.
+**0:13.8 | Goals · Connections · Events cards (Goals card labels its "Goal" and its "Actions")**  
+Set a goal, and the actions that get you there. Turn every interaction into a connection, and discover the events that match.
 
 **0:20.0 | Set your goal: Goals card morphs into the laptop, one continuous zoom** (3.5s)  
 Set your goal, and build the exact steps that move people forward.
@@ -32,5 +32,5 @@ Tracked, organised, and moving forward, in one place.
 **0:55.8 | Events** (2.9s)  
 Find the events worth your time, and walk in prepared.
 
-**0:59.5 | End card** (2.5s)  
-PineLeap. Move every relationship forward.
+**0:59.5 | End card: logo + tagline "Move conversations forward."**  
+PineLeap. Move conversations forward.
