@@ -1,0 +1,147 @@
+[
+[
+"s1",
+"Someone clicks “Talk to Sales” on your website.",
+0.45
+],
+[
+"s1b",
+"They're ready to talk.",
+1.0
+],
+[
+"s2",
+"But they get a form,",
+0.35
+],
+[
+"s2b",
+"and a promise: we'll be in touch.",
+1.1
+],
+[
+"s3",
+"Then the emails begin.",
+0.5
+],
+[
+"s3b",
+"Which day?",
+0.45
+],
+[
+"s3c",
+"What time?",
+0.45
+],
+[
+"s3d",
+"Which time zone?",
+1.1
+],
+[
+"s4",
+"By the time you finally speak,",
+0.25
+],
+[
+"s4b",
+"they're no longer interested.",
+1.0
+],
+[
+"s5",
+"PineLeap fixes that.",
+0.9
+],
+[
+"s6",
+"Your “Talk to Sales” button now opens a booking page.",
+1.1
+],
+[
+"s7",
+"They pick a day,",
+0.6
+],
+[
+"s7b",
+"choose a time,",
+0.6
+],
+[
+"s7c",
+"add their details,",
+0.8
+],
+[
+"s7d",
+"and they're booked.",
+1.1
+],
+[
+"s8",
+"They get a confirmation.",
+0.7
+],
+[
+"s8b",
+"You get the meeting, straight into your calendar.",
+1.0
+],
+[
+"s9",
+"No long forms.",
+0.45
+],
+[
+"s9b",
+"No back and forth.",
+0.45
+],
+[
+"s9c",
+"Just the conversation.",
+1.1
+],
+[
+"s10",
+"Create a booking link for every conversation you want.",
+0.9
+],
+[
+"s11",
+"Sales calls.",
+0.45
+],
+[
+"s11b",
+"Free consultations.",
+0.45
+],
+[
+"s11c",
+"Product demos.",
+1.0
+],
+[
+"s12",
+"Paste each link behind the right button,",
+0.25
+],
+[
+"s12b",
+"and you're live in a minute.",
+1.0
+],
+[
+"s13",
+"Help your visitors take the next step.",
+0.9
+],
+[
+"s14",
+"Create your free PineLeap account.",
+0
+]
+]
