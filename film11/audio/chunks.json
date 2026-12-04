@@ -82,7 +82,17 @@
 [
 "s8",
 "You both get the meeting, right in your inbox.",
-1.0
+0.45
+],
+[
+"s8b",
+"Share a prep doc the moment they book,",
+0.35
+],
+[
+"s8c",
+"so they arrive warm, not cold.",
+0.9
 ],
 [
 "s9",

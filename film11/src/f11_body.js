@@ -52,6 +52,9 @@ function rDemo(D,t,a){const k=EOQ(sg(t,a+.05,a+.55));D.w.style.transform=`transl
  const n=Math.round(128*EOQ(sg(t,a+.15,a+1.15)));D.num.textContent='£'+(18.4+n*.37).toFixed(1)+'k';D.dl.textContent='▲ '+n+'%';
  D.lv.style.opacity=(.35+.65*Math.abs(Math.cos(t*4))).toFixed(2);
  const nk=EB(sg(t,a+.8,a+1.2));vis(D.nt,t>=a+.8);D.nt.style.transform=`translateY(${lr(90,0,nk)}px) scale(${lr(.8,1,nk)})`;}
+// ---------- prep pack items + icons ----------
+Object.assign(SVGI,{file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'});
+const PREPI=[['file','Pricing guide.pdf','#E5484D'],['video','2-min intro video','#1D4ED8'],['list','Agenda · 30 min','#047857']];
 // ---------- PineLeap booking links dashboard ----------
 const KD=[['Talk to Sales','30 min · Google Meet','talk-to-sales','cath'],['Free consultation','20 min · Phone call','free-consultation','kd2'],['Product demo','45 min · Zoom','product-demo','kd3']];
 function linksApp(parent){const c=mk('div','a',parent,card('left:0;top:0;width:980px;height:800px;overflow:hidden;'));
@@ -171,7 +174,7 @@ function buildAll(){
    else if(t>=typ[0]&&t<typ[3]-.4)p=null;
    if(p)cur(p[0],p[1],p[2]);},'zoom');
  // 8 · you both get the meeting, right in your inbox — two inboxes, one invite lands in both at once
- sh('inbox',0,S('s8')-.3,S('s9')-.3,(e,o)=>{o.A=inboxEl(e,120,'Sam Patel','sam','Lumen Labs');o.B=inboxEl(e,980,'Catherine Johnson','cath','Meridian & Co.');
+ sh('inbox',0,S('s8')-.3,S('s8b')-.3,(e,o)=>{o.A=inboxEl(e,120,'Sam Patel','sam','Lumen Labs');o.B=inboxEl(e,980,'Catherine Johnson','cath','Meridian & Co.');
    o.t1=TXT(e,{y:70,size:100,style:'pop',lines:[[W_('s8','You'),['both',wAt('s8','both'),{c:G2}],W_('s8','get'),W_('s8','the'),['meeting,',wAt('s8','meeting'),{hl:true}]]]},0);
    o.t2=TXT(e,{y:70,size:100,style:'pop',lines:[[W_('s8','right'),W_('s8','in'),W_('s8','your'),['inbox.',wAt('s8','inbox'),{c:G2}]]]},0);o.r=[0,1].map(()=>ring(e));},
   (o,t)=>{const ri=wAt('s8','right');rTXT(o.t1,t,ri-.35);rTXT(o.t2,t);const Lt=wAt('s8','meeting')-.05;
@@ -180,6 +183,34 @@ function buildAll(){
     const pk=EOQ(sg(t,Lt,Lt+.35));c._old.forEach(r=>r.style.transform=`translateY(${214*pk}px)`);
     const bk=EB(sg(t,Lt+.15,Lt+.45));c._bd.style.transform=`scale(${bk})`;c._bd.style.opacity=bk>0?1:0;
     rRing(o.r[i],t,Lt+.1,i?1390:530,480,420);});},'flip');
+ // 9 · a prep pack goes out the moment they book — the card folds into a paper plane, loops, lands on Sam's phone; he arrives warm
+ sh('prep',1,S('s8b')-.3,S('s9')-.3,(e,o)=>{
+   o.cd=mk('div','a',e,card('left:840px;top:240px;width:480px;height:600px;padding:40px 36px;'));
+   o.cd.innerHTML=`<div style="font:600 18px Inter;letter-spacing:.16em;color:${G2}">BEFORE OUR CALL</div><div style="font:600 46px/1.05 Switzer;letter-spacing:-.03em;margin-top:10px">Your prep pack</div><div style="font:500 21px Inter;color:#8E8E8E;margin-top:10px">Meridian &amp; Co. → Sam Patel</div>`;
+   o.rw=PREPI.map((r,i)=>{const d=mk('div','a',o.cd,`left:36px;right:36px;top:${214+i*112}px;height:94px;border-radius:20px;background:#FAF8F4;box-shadow:inset 0 0 0 2px #EFEAE0;display:flex;align-items:center;gap:18px;padding:0 20px;font:600 27px Inter;color:#141414;white-space:nowrap`);d.innerHTML=`<span style="width:58px;height:58px;border-radius:14px;background:${r[2]};display:flex;align-items:center;justify-content:center;flex:none">${SV(r[0],28,'#fff',2.2)}</span>${r[1]}`;return d;});
+   o.ph=phone(e);o.ph._in.className+=' ps';o.ph._in.innerHTML=`${STATUS}<div class="a" style="left:0;right:0;top:130px;text-align:center;color:#fff"><div style="font:300 100px/1 Switzer">11:02</div><div style="font:500 21px Inter;color:#A3A3A3;margin-top:12px">Monday 18 May</div></div>
+    <div class="ls a" style="left:0;right:0;top:48px;bottom:0;background:#141414;padding:24px 22px 0"><div style="font:600 15px Inter;letter-spacing:.14em;color:${G1}">PREP PACK</div><div style="font:600 34px/1.1 Switzer;color:#fff;margin-top:8px">Before our call</div><div style="font:500 17px Inter;color:#A3A3A3;margin-top:6px">Fri 22 May · 11:00 · Catherine</div>
+    ${PREPI.map((r,i)=>`<div style="margin-top:${i?12:28}px;height:80px;border-radius:18px;background:#222;display:flex;align-items:center;gap:14px;padding:0 16px;font:600 19px Inter;color:#fff;white-space:nowrap"><span style="width:48px;height:48px;border-radius:12px;background:${r[2]};display:flex;align-items:center;justify-content:center;flex:none">${SV(r[0],24,'#fff',2.2)}</span><span style="flex:1">${r[1]}</span><span class="tk" style="width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 2px #4A4A4A;display:flex;align-items:center;justify-content:center"></span></div>`).join('')}<div style="margin-top:36px;height:72px;border-radius:36px;background:${G1};color:#141414;display:flex;align-items:center;justify-content:center;gap:10px;font:600 21px Inter">${SV('calendar',24,'#141414')}See you Fri at 11:00</div></div>`;
+   o.ls=o.ph._in.querySelector('.ls');o.tk=[...o.ph._in.querySelectorAll('.tk')];
+   o.chip=mk('div','a',e,card('left:1316px;top:976px;width:570px;height:96px;border-radius:48px;padding:0 28px 0 14px;display:flex;align-items:center;gap:16px;'));o.chip.innerHTML=`<span style="width:70px;height:70px;border-radius:50%;background:url(${AV('sam')}) center/cover;flex:none"></span><span style="font:600 28px Inter;white-space:nowrap">Sam Patel</span><span style="flex:1;height:16px;border-radius:8px;background:#E8EEF4;overflow:hidden"><i class="mt" style="display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#7FA6C9,${G1})"></i></span><span class="ml" style="font:600 26px Inter;width:86px;text-align:right">Cold</span>`;o.mt=o.chip.querySelector('.mt');o.ml=o.chip.querySelector('.ml');
+   const P='M1080 560 C 1140 330, 1320 200, 1400 300 C 1460 385, 1350 470, 1280 410 C 1205 345, 1300 215, 1430 245 C 1530 270, 1590 360, 1610 450';
+   o.sv=mk('div','a',e,'left:0;top:0;width:1920px;height:1080px');o.sv.innerHTML=`<svg width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"><path class="pp" d="${P}" fill="none" stroke="none"/>${Array.from({length:52},()=>`<circle r="5" fill="${G1}"/>`).join('')}</svg>`;o.pp=o.sv.querySelector('.pp');o.dots=[...o.sv.querySelectorAll('circle')];
+   o.pl=mk('div','a',e,'left:0;top:0;width:150px;height:150px');o.pl.innerHTML=`<svg width="150" height="150" viewBox="0 0 24 24"><path d="M1.5 3.5 L23 12 L1.5 20.5 L5.5 12 Z" fill="${G1}"/><path d="M5.5 12 L23 12" stroke="#7A6320" stroke-width=".9"/><path d="M5.5 12 L9 19.6" stroke="#7A6320" stroke-width=".7" fill="none"/></svg>`;
+   o.t1=TXT(e,{x:110,y:280,size:104,style:'pop',lines:[[W_('s8b','Share'),W_('s8b','a')],[['prep doc',wAt('s8b','prep'),{c:G1}]],[W_('s8b','the'),W_('s8b','moment')],[W_('s8b','they'),W_('s8b','book,')]]},1);
+   o.t2=TXT(e,{x:110,y:330,size:120,style:'drop',lines:[[W_('s8c','so'),W_('s8c','they'),W_('s8c','arrive')],[['warm,',wAt('s8c','warm'),{c:G1}]],[W_('s8c','not'),['cold.',wAt('s8c','cold'),{c:'#7FA6C9'}]]]},1);},
+  (o,t)=>{const a=o.a,fd=wAt('s8b','moment')-.15,f0=fd+.22,f1=E('s8b')+.35,c0=S('s8c');
+   rTXT(o.t1,t,c0-.35);rTXT(o.t2,t);
+   const ck=EOQ(sg(t,a,a+.5)),fk=EI(sg(t,fd,fd+.3));o.cd.style.transform=`translateY(${lr(700,0,ck)}px) rotate(${lr(8,0,ck)-30*fk}deg) scale(${lr(1,.12,fk)},${lr(1,.04,fk)})`;o.cd.style.opacity=1-fk;vis(o.cd,fk<1);
+   o.rw.forEach((r,i)=>{const k=EB(sg(t,a+.3+i*.12,a+.65+i*.12));r.style.transform=`translateX(${lr(-60,0,k)}px) scale(${lr(.8,1,k)})`;r.style.opacity=cl(k*2);});
+   const pk=EOQ(sg(t,a+.1,a+.6)),bump=Math.sin(Math.PI*sg(t,f1-.05,f1+.25));place(o.ph,lr(2300,1610,pk),528-14*bump,.95,lr(-30,-8,pk),lr(10,2,pk));
+   if(o.L==null)o.L=o.pp.getTotalLength()||1400;const fp=sg(t,f0,f1),fe=EIO(fp),at=q=>o.pp.getPointAtLength(o.L*cl(q));
+   const pt=at(fe),p2=at(fe+.01),ang=Math.atan2(p2.y-pt.y,p2.x-pt.x)*180/Math.PI;const sk=EB(sg(t,fd+.1,fd+.4))*(1-EI(sg(fp,.82,1)));
+   vis(o.pl,t>=fd+.1&&fp<1);o.pl.style.transform=`translate(${(fp>0?pt.x:1080)-75}px,${(fp>0?pt.y:560)-75}px) rotate(${fp>0?ang:-24}deg) scale(${sk})`;
+   o.dots.forEach((d,i)=>{const q=i/(o.dots.length-1),pq=at(q);d.setAttribute('cx',pq.x);d.setAttribute('cy',pq.y);d.style.opacity=fp>0&&q<=fe?((.3+.7*cl(1-(fe-q)*1.6))*(1-sg(t,f1,f1+.5))).toFixed(3):0;});
+   const lk=EIO(sg(t,f1-.05,f1+.35));o.ls.style.transform=`translateY(${lr(860,0,lk)}px)`;vis(o.ls,lk>0);
+   o.tk.forEach((x,i)=>{const tt=c0+.2+i*.22,on=t>=tt;x.style.background=on?'#22C55E':'transparent';x.style.boxShadow=on?'none':'inset 0 0 0 2px #4A4A4A';x.innerHTML=on?SV('check',20,'#fff',3):'';x.style.transform=`scale(${on?EB(sg(t,tt,tt+.3)):1})`;});
+   const ch=EB(sg(t,c0-.25,c0+.15));vis(o.chip,t>=c0-.25);o.chip.style.transform=`translateY(${lr(130,0,ch)}px)`;
+   const w=wAt('s8c','warm'),m=EIO(sg(t,c0+.05,w+.15)),warm=t>=w;o.mt.style.width=(m*100).toFixed(1)+'%';o.ml.textContent=warm?'Warm':'Cold';o.ml.style.color=warm?G2:'#4E6B88';o.ml.style.transform=`scale(${warm?lr(1.45,1,EOQ(sg(t,w,w+.35))):1})`;},'zoom');
  // 10 · no long forms
  sh('nolong',0,S('s9')-.3,S('s9b')-.2,(e,o)=>{o.fm=mk('div','a',e,card('left:1160px;top:100px;width:600px;height:880px;padding:40px;overflow:hidden;'));o.fm.innerHTML=`<div class="fs">${'<div style="font:600 40px Switzer;margin-bottom:10px">Contact sales</div>'+['First name','Last name','Work email','Phone','Company','Job title','Company size','Budget','Timeline','How did you hear about us?','Message'].map(l=>`<div style="font:500 21px Inter;color:#8E8E8E;margin-top:18px">${l}</div><div style="margin-top:8px;height:56px;border-radius:12px;border:2px solid #E2DCD0"></div>`).join('')}</div>`;o.fs=o.fm.querySelector('.fs');
    o.x=mk('div','a',e,'left:1310px;top:390px');o.x.innerHTML=SV('x',300,'#E5484D',2.6);o.t=TXT(e,{x:110,y:370,size:170,style:'pop',lines:[[W_('s9','No')],[['long',wAt('s9','long'),{c:'#E5484D'}],W_('s9','forms.')]]},0);},
