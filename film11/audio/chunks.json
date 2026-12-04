@@ -7,37 +7,37 @@
 [
 "s1b",
 "They're ready to talk.",
-1.0
+0.9
 ],
 [
 "s2",
 "But they get a form,",
-0.35
+0.3
 ],
 [
 "s2b",
 "and a promise: we'll be in touch.",
-1.1
+1.0
 ],
 [
 "s3",
 "Then the emails begin.",
-0.5
+0.45
 ],
 [
 "s3b",
 "Which day?",
-0.45
+0.35
 ],
 [
 "s3c",
 "What time?",
-0.45
+0.35
 ],
 [
 "s3d",
 "Which time zone?",
-1.1
+0.9
 ],
 [
 "s4",
@@ -47,97 +47,97 @@
 [
 "s4b",
 "they're no longer interested.",
-1.0
+0.9
 ],
 [
 "s5",
 "PineLeap fixes that.",
-0.9
+1.2
 ],
 [
 "s6",
-"Your “Talk to Sales” button now opens a booking page.",
-1.1
+"Now, “Talk to Sales” opens a booking page.",
+0.4
 ],
 [
 "s7",
 "They pick a day,",
-0.6
+0.35
 ],
 [
 "s7b",
 "choose a time,",
-0.6
+0.35
 ],
 [
 "s7c",
 "add their details,",
-0.8
+0.45
 ],
 [
 "s7d",
 "and they're booked.",
-1.1
+0.8
 ],
 [
 "s8",
-"They get a confirmation.",
-0.7
-],
-[
-"s8b",
-"You get the meeting, straight into your calendar.",
+"You both get the meeting, right in your inbox.",
 1.0
 ],
 [
 "s9",
 "No long forms.",
-0.45
+0.35
 ],
 [
 "s9b",
 "No back and forth.",
-0.45
+0.5
 ],
 [
 "s9c",
 "Just the conversation.",
-1.1
+0.9
 ],
 [
 "s10",
-"Create a booking link for every conversation you want.",
-0.9
+"Create a booking link",
+0.3
+],
+[
+"s10b",
+"for every conversation you want.",
+0.8
 ],
 [
 "s11",
 "Sales calls.",
-0.45
+0.7
 ],
 [
 "s11b",
 "Free consultations.",
-0.45
+0.7
 ],
 [
 "s11c",
 "Product demos.",
-1.0
+0.8
 ],
 [
 "s12",
 "Paste each link behind the right button,",
-0.25
+0.7
 ],
 [
 "s12b",
 "and you're live in a minute.",
-1.0
+0.9
 ],
 [
 "s13",
 "Help your visitors take the next step.",
-0.9
+0.7
 ],
 [
 "s14",

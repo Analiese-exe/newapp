@@ -1,176 +1,176 @@
 [
 [
 "s1",
-"Someone clicks “Talk to Sales” on your website.",
+"Someone clicks \u201cTalk to Sales\u201d on your website.",
 0.45,
-2.71
+2.137
 ],
 [
 "s1b",
 "They're ready to talk.",
-3.61,
-0.93
+3.037,
+1.171
 ],
 [
 "s2",
 "But they get a form,",
-5.54,
-1.1
+5.108,
+1.042
 ],
 [
 "s2b",
 "and a promise: we'll be in touch.",
-6.99,
-2.28
+6.45,
+1.664
 ],
 [
 "s3",
 "Then the emails begin.",
-10.37,
-1.31
+9.114,
+1.334
 ],
 [
 "s3b",
 "Which day?",
-12.18,
-0.56
+10.898,
+0.718
 ],
 [
 "s3c",
 "What time?",
-13.19,
-0.68
+11.966,
+0.702
 ],
 [
 "s3d",
 "Which time zone?",
-14.32,
-1.16
+13.018,
+1.007
 ],
 [
 "s4",
 "By the time you finally speak,",
-16.58,
-1.51
+14.925,
+1.519
 ],
 [
 "s4b",
 "they're no longer interested.",
-18.34,
-1.16
+16.694,
+1.467
 ],
 [
 "s5",
 "PineLeap fixes that.",
-20.5,
-1.64
+19.061,
+1.336
 ],
 [
 "s6",
-"Your “Talk to Sales” button now opens a booking page.",
-23.04,
-2.92
+"Now, \u201cTalk to Sales\u201d opens a booking page.",
+21.597,
+2.437
 ],
 [
 "s7",
 "They pick a day,",
-27.06,
-0.7
+24.434,
+0.886
 ],
 [
 "s7b",
 "choose a time,",
-28.36,
-0.81
+25.67,
+0.825
 ],
 [
 "s7c",
 "add their details,",
-29.77,
-0.96
+26.845,
+1.004
 ],
 [
 "s7d",
 "and they're booked.",
-31.53,
-0.61
+28.299,
+0.8
 ],
 [
 "s8",
-"They get a confirmation.",
-33.24,
-1.01
-],
-[
-"s8b",
-"You get the meeting, straight into your calendar.",
-34.95,
-2.05
+"You both get the meeting, right in your inbox.",
+29.899,
+2.41
 ],
 [
 "s9",
 "No long forms.",
-38.0,
-2.32
+33.309,
+1.122
 ],
 [
 "s9b",
 "No back and forth.",
-40.77,
-1.28
+34.781,
+1.152
 ],
 [
 "s9c",
 "Just the conversation.",
-42.5,
-1.03
+36.433,
+1.254
 ],
 [
 "s10",
-"Create a booking link for every conversation you want.",
-44.63,
-2.77
+"Create a booking link",
+38.587,
+1.067
+],
+[
+"s10b",
+"for every conversation you want.",
+39.954,
+1.703
 ],
 [
 "s11",
 "Sales calls.",
-48.3,
-0.86
+42.457,
+0.89
 ],
 [
 "s11b",
 "Free consultations.",
-49.61,
-1.1
+44.047,
+1.197
 ],
 [
 "s11c",
 "Product demos.",
-51.16,
-0.91
+45.944,
+0.995
 ],
 [
 "s12",
 "Paste each link behind the right button,",
-53.07,
-1.92
+47.739,
+2.077
 ],
 [
 "s12b",
 "and you're live in a minute.",
-55.24,
-1.0
+50.516,
+1.156
 ],
 [
 "s13",
 "Help your visitors take the next step.",
-57.24,
-1.76
+52.572,
+1.81
 ],
 [
 "s14",
 "Create your free PineLeap account.",
-59.9,
-1.97
+55.082,
+1.838
 ]
 ]
