@@ -2,7 +2,7 @@
 
 Voice: built-in narrator (temporary; your recorded narration is kept in `film11/audio/user_vo/`), with your music track. Running time: about 66 s.
 
-New in v16: a “keep them warm” beat right after the booking. A prep pack (pricing guide, intro video, agenda) goes to the visitor the moment they book. On screen, it folds into a paper plane that lands on their phone.
+New in v16: a “keep them warm” beat right after the booking. A prep pack (pricing guide, intro video, agenda) goes to the visitor the moment they book. On screen, it folds into a paper plane that lands on their phone. The calendar scene is rebuilt: a flat desk calendar rolls day by day while a large Sam card visibly goes cold. “No back and forth” is now a message thread that scrolls faster and faster.
 
 ## Hook
 
