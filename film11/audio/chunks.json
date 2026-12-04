@@ -86,12 +86,17 @@
  ],
  [
   "s8b",
-  "Share a prep doc the moment they book,",
-  0.35
+  "Share whatever they need from you,",
+  0.25
  ],
  [
   "s8c",
-  "so they stay interested until the call.",
+  "track every step they take,",
+  0.25
+ ],
+ [
+  "s8d",
+  "and see if they want to keep talking.",
   0.9
  ],
  [
@@ -102,7 +107,7 @@
  [
   "s9b",
   "No back and forth.",
-  0.5
+  1.0
  ],
  [
   "s9c",

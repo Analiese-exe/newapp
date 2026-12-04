@@ -12,8 +12,8 @@ def wt(k):
     return o
 def wA(k,f,n=0): return [t for w,t in wt(k) if f.lower() in w.lower()][n]
 E=lambda k:T[k][0]+T[k][1]
-wh.append(wA('s8b','moment')+.05)
-pp=[wA('s1','sales')+.15,wA('s6','opens')-.15,wA('s7','day')+.05,wA('s7b','time')+.05,E('s7b')+.2,wA('s7d','booked')-.05,wA('s8','meeting')-.05,E('s8b')+.35,T['s8c'][0]+.2,wA('s10','link')-.1,wA('s10b','every')-.05,wA('s10b','want')-.2,wA('s12','right')+.1,wA('s12b','live')-.1,E('s14')+.55,E('s2')+.1]
+wh.append(T['s8c'][0]-.15);wh.append(T['s8d'][0]-.15)
+pp=[wA('s1','sales')+.15,wA('s6','opens')-.15,wA('s7','day')+.05,wA('s7b','time')+.05,E('s7b')+.2,wA('s7d','booked')-.05,wA('s8','meeting')-.05,T['s8c'][0]+.3,T['s8c'][0]+.6,T['s8c'][0]+.9,wA('s8d','talking'),wA('s10','link')-.1,wA('s10b','every')-.05,wA('s10b','want')-.2,wA('s12','right')+.1,wA('s12b','live')-.1,E('s14')+.55,E('s2')+.1]
 cues={'fps':30,'duration':dur,'bpm':round(json.load(open('audio/beats.json'))['tempo'],2),'off':OFF,'beats':bt,'vo':{k:a+OFF for k,_,a,_ in tm},'ch':tm,'whoosh':[round(x,3) for x in sorted(set(wh))],'pop':[round(x,3) for x in pp]}
 head=open(S+'/f6_head.html').read(); lib=open(S+'/f8_lib.js').read(); sc=open(S+'/f11_all.js').read()
 extra="Object.assign(SVGI,{mail:'<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-10 6L2 7\"/>',calendar:'<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>',x:'<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>',chevR:'<path d=\"m9 18 6-6-6-6\"/>',clock:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>'});\n"
