@@ -49,7 +49,7 @@ if (mode === 'frames') {
   const fps = Number(arg3 || cues.fps); const n = Math.round(cues.duration * fps);
   const args = ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-'];
   if (arg4) args.push('-i', arg4, '-c:a', 'aac', '-b:a', '256k', '-shortest');
-  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
+  args.push('-c:v', 'libx264', '-preset', process.env.PRESET || 'slow', '-crf', process.env.CRF || '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let i = 0; i < n; i++) {
