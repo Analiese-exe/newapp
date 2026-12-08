@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>PineLeap QR Exchange Demo</title>
-<script>window.CUES={"fps": 30, "duration": 40.0, "whoosh": [1.2, 2.95, 10.2, 13.2, 15.0, 18.8, 21.75, 23.45, 27.15, 29.6, 32.15, 34.95], "pop": [0.2, 0.32, 0.44, 2.05, 4.55, 5.95, 6.5, 12.15, 13.0, 15.8, 16.2, 21.6, 23.3, 32.0, 36.45], "ding": [29.0], "beep": [11.7]};</script>
+<script>window.CUES={"fps": 30, "duration": 31.4, "whoosh": [0.95, 2.45, 8.25, 10.6, 11.9, 14.7, 17.05, 18.1, 21.25, 23.95, 25.7, 27.3], "pop": [0.15, 0.25, 0.35, 1.65, 3.75, 4.95, 5.45, 9.8, 10.45, 12.8, 13.1, 16.95, 17.95, 23.15, 23.8, 25.6, 28.75], "ding": [21.9], "beep": [9.4]};</script>
 <style>@font-face{font-family:Inter;font-weight:400;src:url(assets/fonts/inter-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:500;src:url(assets/fonts/inter-latin-500-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(assets/fonts/inter-latin-600-normal.woff2)}
@@ -127,29 +127,45 @@ const FIG=n=>`assets/fig/${n}.png`;const KO=402/440;
 function scr(P,name,iw,ih,sc,ox=0){const w=mk('div','a',P.s,'inset:0;background:#1C1C1C;overflow:hidden');
  const im=mk('div','a',w,`left:${ox}px;top:0;width:${(iw*sc).toFixed(2)}px;height:${(ih*sc).toFixed(2)}px;background:url(${FIG(name)}) 0 0/100% 100%`);Object.assign(w,{im,n:name,iw,ih,sc});return w;}
 // a piece of the same frame (source px rect) laid exactly over itself, so it can lift or pop
-function piece(w,r,rad=12,cover=true){const s=w.sc;const css=`left:${(r[0]*s).toFixed(2)}px;top:${(r[1]*s).toFixed(2)}px;width:${(r[2]*s).toFixed(2)}px;height:${(r[3]*s).toFixed(2)}px;`;
- if(cover)mk('div','a',w.im,css+'background:#1C1C1C');
+function piece(w,r,rad=12,cover=true,cc='#1C1C1C'){if(typeof cover=='string'){cc=cover;cover=true;}const s=w.sc;const css=`left:${(r[0]*s).toFixed(2)}px;top:${(r[1]*s).toFixed(2)}px;width:${(r[2]*s).toFixed(2)}px;height:${(r[3]*s).toFixed(2)}px;`;
+ if(cover)mk('div','a',w.im,css+'background:'+cc);
  return mk('div','a',w.im,css+`border-radius:${rad*s}px;background:url(${FIG(w.n)}) ${(-r[0]*s).toFixed(2)}px ${(-r[1]*s).toFixed(2)}px/${(w.iw*s).toFixed(2)}px ${(w.ih*s).toFixed(2)}px;transform-origin:50% 50%`);}
 function lift(d,u,amt=.045){d.style.transform=`translateY(${(-6*u).toFixed(2)}px) scale(${1+amt*u})`;d.style.boxShadow=u>.01?`0 ${(18*u).toFixed(1)}px ${(40*u).toFixed(1)}px rgba(0,0,0,${(.55*u).toFixed(2)})`:'none';d.style.zIndex=u>.01?3:1;}
 const press=(t,p)=>1-.05*Math.max(0,1-Math.abs(t-p)/.12);
 
+IC.file='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>';
 // ---------- YOUR PHONE (Catherine, founder) ----------
 const P1=phone(WORLD);
 const DASH=scr(P1,'o_dash',440,1416,KO);
 const DASHB=piece(DASH,[36,288,368,40],8);
 const CONN=scr(P1,'conn',440,956,KO);
 const CROW=[257,345,433,521].map(y=>piece(CONN,[17,y,406,78],10,false));
-mk('div','a',CONN.im,`left:${16*KO}px;top:${250*KO}px;width:${408*KO}px;height:${356*KO}px;background:#1C1C1C;z-index:0`);CROW.forEach(d=>{d.style.zIndex=2;CONN.im.appendChild(d);});
+mk('div','a',CONN.im,`left:${16*KO}px;top:${250*KO}px;width:${408*KO}px;height:${356*KO}px;background:#1C1C1C`);CROW.forEach(d=>CONN.im.appendChild(d));
+// Wei Chen's row: second line + time follow the design's own "New · …" pattern
+const KN=(x,y,w,h,css,html)=>mk('div','a',CROW[0],`left:${(x-17)*KO}px;top:${(y-257)*KO}px;width:${w*KO}px;height:${h*KO}px;background:#222;${css}`,html);
+KN(84,300,220,22,`font:400 ${14*KO}px/${22*KO}px Inter;color:#9A9A9A;white-space:nowrap`,'<span style="color:#D9B23F">New</span> · Scanned your QR code');
+KN(340,302,70,20,`font:400 ${13*KO}px/${20*KO}px Inter;color:#818181;text-align:right`,'just now');
+// follow-up panel (new): opens under Wei Chen's row
+const FUP=mk('div','a',CONN.im,`left:${17*KO}px;top:${330*KO}px;width:${406*KO}px;height:0;overflow:hidden;background:#222;border-radius:0 0 ${10*KO}px ${10*KO}px;z-index:3`);
+const FUI=mk('div','a',FUP,'left:0;top:0;width:406px;height:156px;transform-origin:0 0;transform:scale('+KO+')');
+mk('div','a',FUI,'left:16px;right:16px;top:4px;height:1px;background:#303030');
+const FL=[['qr','Scanned your QR code'],['file','Opened Series A annual report']].map((q,i)=>mk('div','a',FUI,`left:16px;right:16px;top:${18+i*30}px;height:22px;display:flex;align-items:center;gap:10px;font:400 14px Inter;color:#D4D4D4`,`<span style="width:22px;height:22px;border-radius:6px;background:#2C2C2C;display:flex;align-items:center;justify-content:center">${SV(q[0],13,'#D9B23F',2)}</span>${q[1]}<span style="margin-left:auto;font-size:13px;color:#818181">just now</span>`));
+const FUB=mk('div','a',FUI,'left:16px;right:16px;top:90px;height:44px;border-radius:10px;background:#E2E2E2;color:#222;display:flex;align-items:center;justify-content:center;gap:9px;font:500 16px Inter;transform-origin:50% 50%',SV('send',17,'#222',2)+'Follow up');
 const DIM=mk('div','a',P1.s,'inset:0;background:#000');
 const ADD=scr(P1,'o_add',440,956,KO);ADD.style.boxShadow='0 -12px 40px rgba(0,0,0,.45)';
 const ADDB=piece(ADD,[16,819,408,48],8);
 const MOD=mk('div','a',P1.s,'inset:0;box-shadow:0 -12px 40px rgba(0,0,0,.45)');
 const QRS=scr(P1,'o_qr',440,956,KO);MOD.appendChild(QRS);
-const QRP=piece(QRS,[104,272,232,232],14);
+const QRP=piece(QRS,[104,272,232,232],14);const QDN=piece(QRS,[16,849,408,48],8);
 const QSH=mk('div','a',QRP,'inset:0;overflow:hidden;border-radius:inherit');const QSL=mk('div','a',QSH,'top:-40px;width:60px;height:300px;background:linear-gradient(90deg,rgba(211,175,55,0),rgba(246,222,138,.5),rgba(211,175,55,0))');
-const CHK=scr(P1,'o_checking',440,959,KO);MOD.appendChild(CHK);
-const SCN=scr(P1,'o_scanned',440,1035,KO);MOD.appendChild(SCN);
-const SROW=piece(SCN,[14,672,412,66],10);const SDN=piece(SCN,[16,928,408,48],8);
+// connection detail → Messages (design: 06 · Connections)
+const MSG=mk('div','a',P1.s,'inset:0;box-shadow:-20px 0 40px rgba(0,0,0,.45)');
+const MS0=scr(P1,'o_msg',440,956,KO);MSG.appendChild(MS0);
+const MTY=piece(MS0,[22,764,300,34],0,'#252525');
+const MSB=piece(MS0,[344,887,80,32],8);
+const MS1=scr(P1,'o_msg_sending',440,956,KO);MSG.appendChild(MS1);
+const MBU=piece(MS1,[212,596,214,72],12);
+const MS2=scr(P1,'o_msg_sent',440,956,KO);MSG.appendChild(MS2);
 const T1=touch(P1);
 
 // ---------- GUEST PHONE (Wei Chen) ----------
@@ -195,7 +211,7 @@ const HSL=mk('div','a',HQR,'inset:0;border-radius:28px;overflow:hidden');const H
 
 
 // ================= CAPTIONS =================
-const CAPS=[['1',[[['Open'],['your']],[['QR',G2],['code',G2]]],3.45,9.95],['2',[[['They'],['scan.']],[['No',G2],['app',G2],['needed.',G2]]],10.3,18.4],['3',[[['Your'],['details,']],[['instantly',G2]]],18.7,26.95],['4',[[['Saved'],['for']],[['follow-up',G2]]],27.3,34.85]].map(c=>{
+const CAPS=[['1',[[['Open'],['your']],[['QR',G2],['code',G2]]],2.95,8.0],['2',[[['They'],['scan.']],[['No',G2],['app',G2],['needed.',G2]]],8.4,14.35],['3',[[['Your'],['details,']],[['instantly',G2]]],14.65,21.05],['4',[[['Saved'],['for']],[['follow-up',G2]]],21.5,27.15]].map(c=>{
  const lab=mk('div','a stp',CAPL,'',`<span>${c[0]}</span>STEP ${c[0]} OF 4`);const k=kin(CAPL,c[1],`top:112px;font-size:100px;color:${CH}`);return {lab,k,a:c[2],b:c[3]};});
 
 // ================= END CARD =================
@@ -206,74 +222,79 @@ const EK=kin(END,[[['Create'],['your'],['free'],['account']],[['pineleap.com',G1
 const EUL=mk('div','a',END,`left:290px;top:802px;height:4px;border-radius:2px;background:${G1};width:0`);
 
 // ================= RENDER =================
-const CAMK=[[0,{x:540,y:675,s:1}],[7.3,{x:540,y:675,s:1}],[8.1,{x:540,y:647,s:1.42}],[9.9,{x:540,y:652,s:1.45}],[10.6,{x:540,y:675,s:1}],
- [18.7,{x:540,y:675,s:1}],[19.5,{x:540,y:725,s:1.3}],[20.6,{x:540,y:735,s:1.3}],[21.2,{x:540,y:950,s:1.3}],[21.8,{x:540,y:955,s:1.3}],[22.35,{x:540,y:690,s:1.3}],[23.4,{x:540,y:695,s:1.3}],[23.95,{x:540,y:734,s:1.32}],[24.6,{x:540,y:738,s:1.32}],[25.5,{x:540,y:862,s:1.32}],[26.1,{x:540,y:866,s:1.32}],[26.9,{x:540,y:675,s:1}],
- [28.9,{x:540,y:675,s:1}],[29.7,{x:540,y:872,s:1.5}],[31.2,{x:540,y:876,s:1.5}],[31.85,{x:540,y:675,s:1}],[32.9,{x:540,y:675,s:1}],[33.6,{x:540,y:596,s:1.5}],[35.2,{x:540,y:602,s:1.5}]];
-const P1K=[[2.95,{x:540,y:1820,s:.98,ry:0,rz:9,b:0}],[3.85,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[10.1,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[10.9,{x:318,y:880,s:.8,ry:16,rz:-3,b:0}],
- [14.7,{x:326,y:884,s:.8,ry:16,rz:-3,b:0}],[15.5,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6},EI],[27.1,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6}],[27.75,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[40,{x:540,y:860,s:1,ry:0,rz:0,b:0}]];
-const P2K=[[10.15,{x:1480,y:900,s:.9,ry:-24,rz:9,b:6}],[10.95,{x:770,y:872,s:.9,ry:-12,rz:3,b:0},EOQ],[14.7,{x:762,y:868,s:.9,ry:-12,rz:3,b:0}],[15.5,{x:540,y:860,s:1,ry:0,rz:0,b:0}],
- [27.05,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[27.65,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7},EI],[40,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7}]];
-const slideUp=(el,t,a,b)=>{const k=EOQ(sg(t,a,a+.5)),o=EIO(sg(t,b,b+.5));const v=k*(1-o);vis(el,v>0);el.style.transform=`translateY(${(874*(1-v)).toFixed(1)}px)`;return v;};
+const CAMK=[[0,{x:540,y:675,s:1}],[6.0,{x:540,y:675,s:1}],[6.7,{x:540,y:647,s:1.42}],[8.1,{x:540,y:652,s:1.45}],[8.75,{x:540,y:675,s:1}],
+ [14.7,{x:540,y:675,s:1}],[15.4,{x:540,y:725,s:1.3}],[15.9,{x:540,y:735,s:1.3}],[16.5,{x:540,y:950,s:1.3}],[16.95,{x:540,y:955,s:1.3}],[17.35,{x:540,y:690,s:1.3}],[18.05,{x:540,y:695,s:1.3}],[18.5,{x:540,y:734,s:1.32}],[19.1,{x:540,y:738,s:1.32}],[19.9,{x:540,y:862,s:1.32}],[20.4,{x:540,y:866,s:1.32}],[21.1,{x:540,y:675,s:1}],
+ [22.0,{x:540,y:675,s:1}],[22.7,{x:540,y:642,s:1.45}],[23.9,{x:540,y:646,s:1.45}],[24.45,{x:540,y:799,s:1.2}],[27.3,{x:540,y:806,s:1.2}]];
+const P1K=[[2.45,{x:540,y:1820,s:.98,ry:0,rz:9,b:0}],[3.25,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[8.2,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[8.95,{x:318,y:880,s:.8,ry:16,rz:-3,b:0}],
+ [11.9,{x:326,y:884,s:.8,ry:16,rz:-3,b:0}],[12.6,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6},EI],[21.25,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6}],[21.85,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[40,{x:540,y:860,s:1,ry:0,rz:0,b:0}]];
+const P2K=[[8.25,{x:1480,y:900,s:.9,ry:-24,rz:9,b:6}],[9.0,{x:770,y:872,s:.9,ry:-12,rz:3,b:0},EOQ],[11.9,{x:762,y:868,s:.9,ry:-12,rz:3,b:0}],[12.6,{x:540,y:860,s:1,ry:0,rz:0,b:0}],
+ [21.2,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[21.8,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7},EI],[40,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7}]];
+const slideUp=(el,t,a,b)=>{const k=EOQ(sg(t,a,a+.5)),o=EIO(sg(t,b,b+.45));const v=k*(1-o);vis(el,v>0);el.style.transform=`translateY(${(874*(1-v)).toFixed(1)}px)`;return v;};
 const pushIn=(el,under,t,a)=>{const k=EOQ(sg(t,a,a+.5));vis(el,k>0);el.style.transform=`translateX(${(402*(1-k)).toFixed(1)}px)`;if(under&&k>0){under.style.transform=`translateX(${(-110*k).toFixed(1)}px)`;under.style.filter=`brightness(${(1-.4*k).toFixed(3)})`;}return k;};
 function render(t){
  const c=kf(t,CAMK,ECAM);const fl=Math.sin(t*1.3)*5;
  WORLD.style.transform=`translate(${540-c.x*c.s}px,${675-c.y*c.s+fl}px) scale(${c.s})`;GRID.style.transform=`translate(${-t*6%36}px,${-t*4%36}px)`;
- const p1=kf(t,P1K),p2=kf(t,P2K);p1.rz+=Math.sin(t*.9)*.5;p2.rz+=Math.sin(t*.8+1)*.5;placeP(P1,p1);placeP(P2,p2);vis(P1.p,t>2.9&&p1.x>-400);vis(P2.p,t>10.1&&p2.x<1500);
+ const p1=kf(t,P1K),p2=kf(t,P2K);p1.rz+=Math.sin(t*.9)*.5;p2.rz+=Math.sin(t*.8+1)*.5;placeP(P1,p1);placeP(P2,p2);vis(P1.p,t>2.4&&p1.x>-400);vis(P2.p,t>8.2&&p2.x<1500);
  // ---- your phone: Dashboard → Add a connection → Show my QR code
- vis(DASH,t<20);vis(CONN,t>=20);
- DASHB.style.transform=`scale(${press(t,4.55)})`;ADDB.style.transform=`scale(${press(t,5.95)})`;
- const av=slideUp(ADD,t,4.7,99)*(t<6.7?1:0);vis(ADD,t>=4.7&&t<6.7);
- const mv=slideUp(MOD,t,6.1,32.1);
- const dv=Math.max(av,mv);vis(DIM,dv>0);DIM.style.opacity=.5*dv;
- {const k=EB(sg(t,6.45,7.0));QRP.style.transform=`scale(${lr(.78,1,k)})`;QRP.style.opacity=cl(k*1.6);}
- QSL.style.transform=`translateX(${lr(-90,240,EIO(sg(t,8.3,9.1)))}px) rotate(18deg)`;vis(QSL,t>8.25&&t<9.15);
- const ck=sg(t,28.2,28.45),sk=sg(t,29.0,29.25);vis(CHK,ck>0&&sk<1);CHK.style.opacity=ck;vis(SCN,sk>0);SCN.style.opacity=sk;
- SCN.im.style.transform=`translateY(${(-71.6*EIO(sg(t,29.7,30.3))).toFixed(2)}px)`;
- {const a=29.6;const u=EIO(sg(t,a,a+.4))*(1-EIO(sg(t,31.2,31.6)));lift(SROW,u,.05);}
- SDN.style.transform=`scale(${press(t,32.0)})`;
- // Connections: rows arrive, Wei Chen lifts
- CROW.forEach((d,i)=>{const k=EOQ(sg(t,32.35+i*.08,32.85+i*.08));d.style.opacity=k;const u=i==0?EIO(sg(t,33.7,34.1)):0;d.style.transform=`translateY(${(lr(30,0,k)-6*u).toFixed(2)}px) scale(${1+.05*u})`;d.style.boxShadow=u>.01?`0 ${18*u}px ${40*u}px rgba(0,0,0,${.55*u})`:'none';d.style.zIndex=i==0?4:2;});
- rTouch(T1,t,[[3.95,300,560],[4.55,201,281],[4.8,201,281],[5.45,250,600],[5.95,201,770],[6.2,201,770]],[4.55,5.95]);
- if(t>31.3)rTouch(T1,t,[[31.4,300,700],[32.0,201,798],[32.3,201,798]],[32.0]);
+ vis(DASH,t<15);vis(CONN,t>=15);
+ DASHB.style.transform=`scale(${press(t,3.75)})`;ADDB.style.transform=`scale(${press(t,4.95)})`;
+ const av=slideUp(ADD,t,3.9,99);vis(ADD,t>=3.9&&t<5.7);
+ const mv=slideUp(MOD,t,5.1,20.0);
+ const dv=Math.max(t<5.7?av:0,mv);vis(DIM,dv>0);DIM.style.opacity=.5*dv;
+ {const k=EB(sg(t,5.4,5.95));QRP.style.transform=`scale(${lr(.78,1,k)})`;QRP.style.opacity=cl(k*1.6);}
+ QSL.style.transform=`translateX(${lr(-90,240,EIO(sg(t,6.8,7.5)))}px) rotate(18deg)`;vis(QSL,t>6.75&&t<7.55);
+ // Connections: rows arrive, Wei Chen's follow-up panel opens
+ const fo=EIO(sg(t,22.6,23.1));FUP.style.height=(156*KO*fo).toFixed(2)+'px';const lf=EIO(sg(t,23.3,23.6));
+ CROW.forEach((d,i)=>{const k=EOQ(sg(t,21.75+i*.07,22.25+i*.07));d.style.opacity=k;const sh=i?156*KO*fo:0;d.style.transform=`translateY(${(lr(30,0,k)+sh).toFixed(2)}px)`;d.style.zIndex=i==0?4:2;
+  d.style.borderRadius=i==0?`${10*KO}px ${10*KO}px ${(10*KO*(1-fo)).toFixed(2)}px ${(10*KO*(1-fo)).toFixed(2)}px`:'';});
+ FUP.style.boxShadow=`0 ${16*fo}px ${36*fo}px rgba(0,0,0,${.45*fo})`;
+ FL.forEach((d,i)=>{const k=EOQ(sg(t,22.85+i*.12,23.3+i*.12));d.style.opacity=k;d.style.transform=`translateX(${lr(14,0,k)}px)`;});
+ {const k=EB(sg(t,23.15,23.6));FUB.style.transform=`scale(${lr(.85,1,k)*(1+.035*Math.sin(Math.PI*sg(t,23.45,23.75)))*press(t,23.8)})`;FUB.style.opacity=cl(k*1.5);}
+ // connection detail → Messages: type, send, sent
+ pushIn(MSG,CONN,t,23.95);
+ MTY.style.clipPath=`inset(0 ${(100*(1-sg(t,24.6,25.4))).toFixed(1)}% 0 0)`;MSB.style.transform=`scale(${press(t,25.6)})`;
+ const s1=sg(t,25.68,25.8),s2=sg(t,26.35,26.5);vis(MS1,s1>0&&s2<1);MS1.style.opacity=s1;vis(MS2,s2>0);MS2.style.opacity=s2;
+ {const k=EB(sg(t,25.68,26.1));MBU.style.transform=`translateY(${lr(30,0,k)}px) scale(${lr(.85,1,k)})`;MBU.style.transformOrigin='100% 100%';}
+ rTouch(T1,t,[[3.2,300,560],[3.75,201,281],[4.0,201,281],[4.5,250,600],[4.95,201,770],[5.2,201,770]],[3.75,4.95]);
+  if(t>=23.2)rTouch(T1,t,[[23.25,300,600],[23.8,201,404],[24.05,201,404],[25.1,300,700],[25.6,351,825],[25.85,351,825]],[23.8,25.6]);
  // ---- guest phone: camera → browser (profile → documents → document)
- const bx=EOQ(sg(t,13.15,13.65));vis(CAM,t<13.65);vis(BR,t>=13.15);
+ const bx=EOQ(sg(t,10.6,11.1));vis(CAM,t<11.1);vis(BR,t>=10.6);
  const hj=Math.sin(t*2.1)*4,hj2=Math.cos(t*1.7)*3;HELD.style.transform=`translate(${hj}px,${hj2}px) rotate(${-5+Math.sin(t*1.3)*1.2}deg) perspective(900px) rotateX(${8+Math.sin(t)*2}deg)`;
  BOK.style.transform=`translate(${hj*1.6}px,${hj2*1.6}px)`;
- const cc=EB(sg(t,11.7,12.1));vis(CORN,t>11.65&&t<13.4);CORN.style.left=(136+hj)+'px';CORN.style.top=(185+hj2)+'px';CORN.style.transform=`scale(${lr(1.6,1,cc)})`;CORN.style.opacity=cl(cc*2);
- const qc=EB(sg(t,12.15,12.6));QCH.style.transform=`scale(${qc*press(t,13.0)})`;QCH.style.opacity=cl(qc*2);
- if(t>=13.15){BR.style.clipPath=`inset(${lr(598,0,bx)}px ${lr(402-121-170,0,bx)}px ${lr(874-636,0,bx)}px ${lr(121,0,bx)}px round ${lr(19,52,bx)}px)`;}
- LBAR.style.width=(EIO(sg(t,13.65,14.3))*100)+'%';LBAR.style.opacity=1-sg(t,14.3,14.45);
- URL.style.transform=`translateY(${(100*EIO(sg(t,15.2,15.6))).toFixed(1)}px)`;vis(URL,t<15.6);
- {const k=EOQ(sg(t,14.2,14.85));vis(SKL,k<1);SKL.style.opacity=1-k;PROF.im.style.transform=`translateY(${lr(18,0,k)}px)`;}
- PRW.forEach((r,i)=>{const a=19.7+i*.4;const u=Math.sin(Math.PI*sg(t,a,a+.8));lift(r,u,.035);});
- {const u=Math.sin(Math.PI*sg(t,19.3,20.1))*.0;lift(PPH,u);}
- {const g=Math.sin(Math.PI*sg(t,20.9,21.5));VDB.style.transform=`scale(${(1+.04*g)*press(t,21.6)})`;}
- pushIn(DOCS,PROF,t,21.75);pushIn(DOCO,DOCS,t,23.45);
- {const u=EIO(sg(t,22.7,23.0))*(1-EIO(sg(t,23.5,23.8)));lift(DR1,u,.05);DR1.style.background=DR1.style.background;}
- DOCO.im.style.transform=`translateY(${(-270*EIO(sg(t,24.6,25.5))).toFixed(1)}px)`;
- {const u=EIO(sg(t,24.0,24.3))*(1-EIO(sg(t,24.6,24.9)));lift(DREP,u,.03);}
- rTouch(T2,t,[[12.4,300,760],[13.0,206,617],[13.25,206,617]],[13.0]);
- if(t>20.7)rTouch(T2,t,[[20.8,300,600],[21.6,201,787],[21.85,201,787],[22.75,260,500],[23.3,196,258],[23.55,196,258]],[21.6,23.3]);
+ const cc=EB(sg(t,9.4,9.8));vis(CORN,t>9.35&&t<10.85);CORN.style.left=(136+hj)+'px';CORN.style.top=(185+hj2)+'px';CORN.style.transform=`scale(${lr(1.6,1,cc)})`;CORN.style.opacity=cl(cc*2);
+ const qc=EB(sg(t,9.8,10.25));QCH.style.transform=`scale(${qc*press(t,10.45)})`;QCH.style.opacity=cl(qc*2);
+ if(t>=10.6){BR.style.clipPath=`inset(${lr(598,0,bx)}px ${lr(402-121-170,0,bx)}px ${lr(874-636,0,bx)}px ${lr(121,0,bx)}px round ${lr(19,52,bx)}px)`;}
+ LBAR.style.width=(EIO(sg(t,11.1,11.7))*100)+'%';LBAR.style.opacity=1-sg(t,11.7,11.85);
+ URL.style.transform=`translateY(${(100*EIO(sg(t,12.5,12.9))).toFixed(1)}px)`;vis(URL,t<12.9);
+ {const k=EOQ(sg(t,11.6,12.2));vis(SKL,k<1);SKL.style.opacity=1-k;PROF.im.style.transform=`translateY(${lr(18,0,k)}px)`;}
+ PRW.forEach((r,i)=>{const a=15.3+i*.35;const u=Math.sin(Math.PI*sg(t,a,a+.7));lift(r,u,.035);});
+ {const g=Math.sin(Math.PI*sg(t,16.3,16.8));VDB.style.transform=`scale(${(1+.04*g)*press(t,16.95)})`;}
+ pushIn(DOCS,PROF,t,17.05);pushIn(DOCO,DOCS,t,18.1);
+ {const u=EIO(sg(t,17.6,17.85))*(1-EIO(sg(t,18.15,18.4)));lift(DR1,u,.05);}
+ DOCO.im.style.transform=`translateY(${(-270*EIO(sg(t,19.2,20.0))).toFixed(1)}px)`;
+ {const u=EIO(sg(t,18.6,18.85))*(1-EIO(sg(t,19.1,19.35)));lift(DREP,u,.03);}
+ rTouch(T2,t,[[9.9,300,760],[10.45,206,617],[10.7,206,617]],[10.45]);
+ if(t>16)rTouch(T2,t,[[16.2,300,600],[16.95,201,787],[17.2,201,787],[17.55,260,500],[17.95,196,258],[18.2,196,258]],[16.95,17.95]);
  // chips
- FCH.forEach((d,i)=>{const k=EB(sg(t,15.8+i*.4,16.35+i*.4)),o=EI(sg(t,18.05,18.35));vis(d,k>0&&o<1);d.style.transform=`translate(${d._x}px,${d._y+Math.sin(t*1.6+i)*6}px) translate(-50%,-50%) scale(${k*(1-o)}) rotate(${(i?3:-3)*(1-k)+(i?2:-2)}deg)`;});
+ FCH.forEach((d,i)=>{const k=EB(sg(t,12.8+i*.3,13.35+i*.3)),o=EI(sg(t,14.2,14.45));vis(d,k>0&&o<1);d.style.transform=`translate(${d._x}px,${d._y+Math.sin(t*1.6+i)*6}px) translate(-50%,-50%) scale(${k*(1-o)}) rotate(${(i?3:-3)*(1-k)+(i?2:-2)}deg)`;});
  // ---- hook
- const ho=EI(sg(t,2.9,3.4));vis(HK,ho<1);HK.style.transform=`translateY(${-1350*ho}px)`;HK.style.borderRadius=`0 0 ${60*ho}px ${60*ho}px`;
- rKin(HK1,t,.12,1.45,.08);rKin(HK2,t,1.62,9,.09);
- BC.forEach((d,i)=>{const [bg,r0,x0]=BC_[i];const k=EB(sg(t,.15+i*.12,.75+i*.12));const f=sg(t,1.15+i*.09,2.0+i*.09);const fy=f*f*1100,fr=f*f*(i==1?-70:55);
-  d.style.background=bg;d.style.transform=`translate(${x0-150}px,${lr(1500,880,k)+fy+Math.sin(t*2+i)*6}px) rotate(${lr(r0*3,r0,k)+fr}deg)`;vis(d,t<2.4);});
- {const k=EB(sg(t,2.0,2.5));HQR.style.transform=`translateY(${lr(160,0,k)}px) scale(${lr(.6,1,k)})`;HQR.style.opacity=cl(k*1.6);rQR(HQL,sg(t,2.05,2.7));const b=sg(t,2.45,2.95);HBM.style.top=(b*256)+'px';vis(HBM,b>0&&b<1);}
+ const ho=EI(sg(t,2.45,2.9));vis(HK,ho<1);HK.style.transform=`translateY(${-1350*ho}px)`;HK.style.borderRadius=`0 0 ${60*ho}px ${60*ho}px`;
+ rKin(HK1,t,.1,1.15,.07);rKin(HK2,t,1.3,9,.08);
+ BC.forEach((d,i)=>{const [bg,r0,x0]=BC_[i];const k=EB(sg(t,.1+i*.1,.6+i*.1));const f=sg(t,.95+i*.08,1.7+i*.08);const fy=f*f*1100,fr=f*f*(i==1?-70:55);
+  d.style.background=bg;d.style.transform=`translate(${x0-150}px,${lr(1500,880,k)+fy+Math.sin(t*2+i)*6}px) rotate(${lr(r0*3,r0,k)+fr}deg)`;vis(d,t<2.1);});
+ {const k=EB(sg(t,1.6,2.05));HQR.style.transform=`translateY(${lr(160,0,k)}px) scale(${lr(.6,1,k)})`;HQR.style.opacity=cl(k*1.6);rQR(HQL,sg(t,1.65,2.2));const b=sg(t,2.0,2.45);HBM.style.top=(b*256)+'px';vis(HBM,b>0&&b<1);}
  // ---- captions
- CAPS.forEach(c=>{rKin(c.k,t,c.a,c.b,.07);const k=EOQ(sg(t,c.a-.1,c.a+.35)),o=EI(sg(t,c.b,c.b+.3));vis(c.lab,k>0&&o<1);c.lab.style.opacity=k*(1-o);c.lab.style.transform=`translateY(${lr(12,0,k)+lr(0,-20,o)}px)`;});
+ CAPS.forEach(c=>{rKin(c.k,t,c.a,c.b,.06);const k=EOQ(sg(t,c.a-.1,c.a+.35)),o=EI(sg(t,c.b,c.b+.3));vis(c.lab,k>0&&o<1);c.lab.style.opacity=k*(1-o);c.lab.style.transform=`translateY(${lr(12,0,k)+lr(0,-20,o)}px)`;});
  // ---- end card (wipes up from the bottom)
- const ei=EIO(sg(t,34.95,35.55));vis(END,ei>0);END.style.clipPath=`inset(${lr(100,0,ei)}% 0 0 0 round ${lr(60,0,ei)}px ${lr(60,0,ei)}px 0 0)`;
- {const a=35.5;const m_=EB(sg(t,a,a+.6));const g=$('eA'),gb=$('eB'),tk=$('eT');
+ const ei=EIO(sg(t,27.3,27.85));vis(END,ei>0);END.style.clipPath=`inset(${lr(100,0,ei)}% 0 0 0 round ${lr(60,0,ei)}px ${lr(60,0,ei)}px 0 0)`;
+ {const a=27.8;const m_=EB(sg(t,a,a+.6));const g=$('eA'),gb=$('eB'),tk=$('eT');
   g.setAttribute('transform',`translate(${lr(-120,0,m_)} 0)`);g.style.opacity=cl(m_*2);gb.setAttribute('transform',`translate(${lr(-120,0,EB(sg(t,a+.1,a+.7)))} 0)`);gb.style.opacity=cl(sg(t,a+.1,a+.35));
   const tkk=EB(sg(t,a+.5,a+1.0));tk.setAttribute('transform',`translate(0 ${lr(-500,0,tkk)})`);tk.style.opacity=cl(tkk*3);
   $('ewr').setAttribute('width',EIO(sg(t,a+.8,a+1.5))*1900);}
- rKin(EK,t,36.35,99,.08);EUL.style.width=(EIO(sg(t,37.1,37.7))*(EUL._w||400))+'px';
+ rKin(EK,t,28.65,99,.07);EUL.style.width=(EIO(sg(t,29.4,30.0))*(EUL._w||400))+'px';
 }
 const BC_=[['#F5F1E8',-9,330],['#EDE6D6',6,560],['#FFFFFF',-3,790]];
 window.seek=t=>render(t);
 window.ready=async()=>{await document.fonts.ready;{const r=EK._w[4].getBoundingClientRect();EUL._w=r.width;EUL.style.left=r.left+'px';}
- await Promise.all(['o_dash','o_add','o_qr','o_checking','o_scanned','conn','g_profile','g_docs','g_docopen'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=FIG(n);})));render(0);};
+ await Promise.all(['o_dash','o_add','o_qr','o_msg','o_msg_sending','o_msg_sent','conn','g_profile','g_docs','g_docopen'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=FIG(n);})));render(0);};
 </script></body></html>
