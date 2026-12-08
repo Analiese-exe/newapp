@@ -115,11 +115,11 @@ mk('div','a',CHAT,'right:40px;top:56px;display:flex;gap:26px',SV('phone',36,'#B1
 mk('div','a',CHAT,'left:0;right:0;top:154px;height:2px;background:#F0EBE0');
 mk('div','a',CHAT,'left:0;right:0;top:184px;text-align:center;font:600 19px Inter;letter-spacing:.1em;color:#B1A995','TODAY · NORTH WEST STARTUP SUMMIT');
 const MSG=[['l','Great meeting you at the summit!',4.05],['l','Can you send me your documents?',4.85],['l','Financial reports too?',5.65],['r','On it. Sending everything now.',6.55]].map((m,i)=>{
- const r=m[0]=='r';const d=mk('div','a cb'+(r?' cbr':''),CHAT,`${r?'right':'left'}:${r?40:132}px;top:${232+i*136}px`,m[1]);d._t=m[2];d._r=r;
+ const r=m[0]=='r';const d=mk('div','a cb'+(r?' cbr':''),CHAT,`${r?'right':'left'}:${r?40:132}px;top:${232+i*136}px`,m[1]);d._t=m[2];d._r=r;if(r)d._sh=mk('i','a',d,'top:-30px;bottom:-30px;left:0;width:160px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent)');
  const typ=mk('div','a cb typ'+(r?' cbr':''),CHAT,`${r?'right':'left'}:${r?40:132}px;top:${232+i*136}px`,'<span></span><span></span><span></span>');d._typ=typ;
  if(!r)d._av=mk('div','a',CHAT,`left:40px;top:${232+i*136+22}px;width:66px;height:66px;border-radius:50%;background:url(assets/av/wei.jpg) 58% 18%/auto 210%`);
  else d._av=null;return d;});
-const SEEN=mk('div','a',CHAT,`right:44px;top:${232+3*136+112}px;display:flex;align-items:center;gap:8px;font:500 20px Inter;color:#9C9586`,SV('check',22,C_DOC,2.6)+'Seen just now');
+const SEEN=mk('div','a',CHAT,`right:44px;top:${232+3*136+112}px;display:flex;align-items:center;gap:8px;font:500 20px Inter;color:#9C9586`,SV('check',22,G2,2.6)+'Seen just now');
 const QRB=BU(S1.c,640,850,[G1],6.6,{R:280,n:0});
 
 // ===== S2 · ADD EVERYTHING ONCE (charcoal, files fly into a redesigned resources panel) =====
@@ -199,27 +199,57 @@ const DCS=[[DP,250,850,-9],[DF,830,850,9],[DV,540,820,0]];
 const DBU=[BU(S5.c,250,850,[C_PDF],22.45,{R:260,n:0,seed:91}),BU(S5.c,540,820,[C_PUR],22.3,{R:380,n:0,seed:92}),BU(S5.c,830,850,[C_XLS],22.6,{R:260,n:0,seed:93})];
 CSH=0;
 
-// ===== S6 · KNOW WHAT WAS OPENED (cream; the real Connection detail screen on a phone) =====
+// ===== S6 · KNOW WHAT WAS OPENED (cream; the Connection detail page on a desktop) =====
 const S6=scene(24.2,CR,{k:'iris',x:540,y:820,d:.55});
 blob(S6.c,180,1150,500,'rgba(34,160,107,.20)',1);blob(S6.c,940,420,460,'rgba(211,175,55,.30)',1);dots(S6.c,'rgba(14,14,14,.07)');
+IC.grid='<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>';
+IC.folder='<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
+IC.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';IC.act='<path d="M3 12h4l3-8 4 16 3-8h4"/>';
+// the laptop rig: app is 1600x1000 logical px, the lid and base are drawn around it; the camera moves the whole rig
+const RIG=mk('div','a',S6.c,'left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;z-index:3');
+RIG.innerHTML=`<div class="a" style="left:-190px;top:1036px;width:1980px;height:52px;border-radius:0 0 44px 44px;background:linear-gradient(180deg,#E4E4E7,#A9A9AF);box-shadow:0 60px 120px rgba(60,45,10,.28)"><i class="a" style="left:870px;top:0;width:240px;height:16px;border-radius:0 0 14px 14px;background:#9E9EA4"></i></div>
+ <div class="a" style="left:-36px;top:-36px;width:1672px;height:1076px;border-radius:46px 46px 10px 10px;background:#0B0B0B;box-shadow:inset 0 0 0 3px #2E2E2E,0 40px 100px rgba(60,45,10,.25)"><i class="a" style="left:826px;top:12px;width:14px;height:14px;border-radius:50%;background:#1E1E22"></i></div>`;
+const APP=mk('div','a',RIG,'left:0;top:0;width:1600px;height:1000px;overflow:hidden;border-radius:8px;background:#1C1C1C;font-family:Inter;color:#F4F4F4');
+const NAV6=[['grid','Dashboard'],['target','Goals'],['users','Connections'],['clock','Meetings'],['folder','Resources'],['cal','Events'],['act','Activity']];
+APP.innerHTML=`<div class="a en6" data-d="0" style="left:0;top:0;width:270px;height:1000px;background:#171717;border-right:1px solid #2A2A2A">
+  <div class="a" style="left:32px;top:28px;display:flex;align-items:center;gap:12px;font:600 30px Switzer;letter-spacing:-.02em;color:#fff"><span style="position:relative;width:28px;height:32px"><i style="position:absolute;left:3px;top:1px;width:9px;height:29px;border-radius:5px;background:#fff;transform:skewX(-24deg)"></i><i style="position:absolute;left:14px;top:1px;width:9px;height:21px;border-radius:5px;background:${G1};transform:skewX(-24deg)"></i></span>PineLeap</div>
+  ${NAV6.map((n,i)=>`<div class="a" style="left:16px;right:16px;top:${106+i*60}px;height:50px;border-radius:12px;display:flex;align-items:center;gap:14px;padding:0 16px;font:500 21px Inter;color:${i==2?'#fff':'#BDBDBD'};${i==2?'background:#262626;box-shadow:inset 3px 0 0 '+G1:''}">${SV(n[0],22,i==2?G1:'#9A9A9A',1.8)}${n[1]}</div>`).join('')}
+  <div class="a" style="left:18px;right:18px;bottom:22px;height:76px;border-top:1px solid #2A2A2A;display:flex;align-items:center;gap:12px;padding-top:14px"><span style="width:48px;height:48px;border-radius:50%;background:url(assets/av/cath_lg.jpg) center 22%/cover;flex:none"></span><span><b style="display:block;font:600 18px Inter">Catherine Johnson</b><span style="font:500 15px Inter;color:#8E8E8E">Founder • Nova Robotics</span></span></div></div>
+ <div class="a en6" data-d="1" style="left:270px;right:0;top:0;height:76px;border-bottom:1px solid #2A2A2A;display:flex;align-items:center;gap:14px;padding:0 40px;font:500 20px Inter;color:#9A9A9A">Connections ${SV('chevR',18,'#6B6B6B')}<b style="color:#fff;font-weight:500">Wei Chen</b><span style="margin-left:auto;width:420px;height:46px;border-radius:23px;border:1px solid #333;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:17px">${SV('search',18,'#8E8E8E')}Search goals, connections, events…</span></div>
+ <div class="a en6" data-d="2" style="left:310px;top:104px;display:flex;align-items:center;gap:18px"><span style="position:relative;width:84px;height:84px;border-radius:50%;background:url(assets/av/wei.jpg) 58% 18%/auto 210%"><i style="position:absolute;right:0;bottom:2px;width:18px;height:18px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px #1C1C1C"></i></span><span><b style="display:block;font:600 34px Inter;letter-spacing:-.01em">Wei Chen</b><span style="font:500 21px Inter;color:#A3A3A3">Angel investor • Sequoia Capital</span></span><span class="st6" style="margin-left:14px;height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;gap:8px;font:600 18px Inter;white-space:nowrap"></span></div>
+ <div class="a en6" data-d="2.5" style="right:40px;top:120px;display:flex;gap:14px"><span style="height:52px;padding:0 24px;border-radius:26px;box-shadow:inset 0 0 0 1px #3A3A3A;display:flex;align-items:center;gap:10px;font:600 19px Inter">${SV('cal',20,'#BDBDBD',1.8)}Book meeting</span><span style="height:52px;padding:0 24px;border-radius:26px;background:${G1};color:#141414;display:flex;align-items:center;gap:10px;font:600 19px Inter">${SV('send',20,'#141414',2)}Message</span></div>
+ <div class="ac6 a en6" data-d="3" style="left:310px;top:224px;width:600px;height:740px;border-radius:20px;background:#222;box-shadow:inset 0 0 0 1px #303030">
+  <div class="a" style="left:28px;top:24px;font:600 27px Inter">Resource activity</div><div class="a" style="left:28px;top:64px;font:500 18px Inter;color:#8E8E8E">Shared by QR · today</div>
+  <div class="a" style="right:26px;top:30px;height:34px;padding:0 14px;border-radius:17px;background:rgba(34,197,94,.14);color:#4ADE80;display:flex;align-items:center;gap:8px;font:600 16px Inter"><i class="lv6" style="width:9px;height:9px;border-radius:50%;background:#4ADE80"></i>Live</div>
+  <div class="cn6 a" style="left:28px;right:28px;top:686px;font:500 18px Inter;color:#8E8E8E"></div></div>
+ <div class="a en6" data-d="3.5" style="left:950px;top:224px;width:610px;height:52px;border-bottom:1px solid #2E2E2E;display:flex;gap:40px;font:500 22px Inter;color:#8A8A8A"><span>Goals (1)</span><span style="color:#fff">Messages (3)</span><span>About</span><i class="a" style="left:128px;bottom:-1px;height:3px;width:150px;background:${G1}"></i></div>
+ <div class="mp6 a en6" data-d="4" style="left:950px;top:296px;width:610px;height:668px;border-radius:20px;background:#222;box-shadow:inset 0 0 0 1px #303030;overflow:hidden"></div>`;
+const EN6=[...APP.querySelectorAll('.en6')];const AC6=APP.querySelector('.ac6'),MP6=APP.querySelector('.mp6'),CN6=APP.querySelector('.cn6'),ST6=APP.querySelector('.st6'),LV6=APP.querySelector('.lv6');
+// what they opened: activity rows
+const NT=[['file',C_PDF,'Opened','Company overview','PDF · read 8 of 8 pages',24.95],['bars',C_XLS,'Viewed','Financial report','Spreadsheet · 3 sheets',25.25],['play',C_PUR,'Watched','Product demo','Video · 1:24 of 1:24',25.55],['link',C_DOC,'Clicked','Website','novarobotics.com',25.85]].map((n,i)=>{
+ const d=mk('div','a',AC6,`left:20px;right:20px;top:${112+i*142}px;height:126px;border-radius:16px;background:#282828`,`<div class="a" style="left:20px;top:31px;width:64px;height:64px;border-radius:18px;background:${n[1]};display:flex;align-items:center;justify-content:center">${SV(n[0],30,'#fff',2.4)}</div><div class="a" style="left:104px;top:30px;font:500 23px Inter;color:#A3A3A3;white-space:nowrap">${n[2]} <b style="color:#fff;font-weight:600">${n[3]}</b></div><div class="a" style="left:104px;top:68px;font:500 18px Inter;color:#8A8A8A;white-space:nowrap">${n[4]} · just now</div>
+  ${i==2?`<svg class="a" style="right:22px;top:37px" width="52" height="52" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="#3A3A3A" stroke-width="6"/><circle class="rg6" cx="28" cy="28" r="23" fill="none" stroke="${C_PUR}" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 28 28)"/></svg>`:`<div class="ck6 a" style="right:28px;top:45px;width:38px;height:38px;border-radius:50%;background:${n[1]};display:flex;align-items:center;justify-content:center">${SV('check',22,'#fff',3.2)}</div>`}`);
+ d._t=n[5];d._c=n[1];d._ck=d.querySelector('.ck6');return d;});
+const RG6=AC6.querySelector('.rg6');
+// messages: received stays muted grey; everything Catherine sends is bright gold
+const RB='background:#2F2F2F;color:#E6E6E6;border-radius:8px 24px 24px 24px';
+const SB='background:linear-gradient(135deg,#F7DE7E 0%,#E6C24C 48%,#D3AF37 100%);color:#141414;border-radius:24px 8px 24px 24px;box-shadow:0 10px 26px rgba(211,175,55,.25)';
+MP6.innerHTML=`<div class="a" style="left:0;right:0;top:22px;text-align:center;font:600 15px Inter;letter-spacing:.14em;color:#6E6E6E">TODAY</div>
+ <div class="a" style="left:22px;top:62px;display:flex;align-items:flex-start;gap:12px"><span style="width:42px;height:42px;border-radius:50%;background:url(assets/av/wei.jpg) 58% 18%/auto 210%;flex:none"></span><span style="padding:16px 22px;font:500 21px/1.35 Inter;${RB}">Can you send me your documents?</span></div>
+ <div class="a" style="right:22px;top:144px;padding:16px 22px;font:500 21px/1.35 Inter;${SB}">On it. Sending everything now.</div>
+ <div class="a" style="right:26px;top:212px;font:500 15px Inter;color:#7A7A7A">Seen</div>
+ <div class="a" style="left:0;right:0;top:262px;text-align:center;font:600 15px Inter;letter-spacing:.14em;color:#6E6E6E">JUST NOW</div>
+ <div class="nb6 a" style="right:22px;top:300px;width:430px;padding:18px 24px;font:600 22px/1.38 Inter;${SB};overflow:hidden;transform-origin:100% 100%">Saw you watched the demo. Free for a call on Thursday?<i class="sh6 a" style="top:-20px;bottom:-20px;left:0;width:110px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent)"></i></div>
+ <div class="ds6 a" style="right:26px;top:410px;display:flex;align-items:center;gap:6px;font:500 16px Inter;color:#9A9A9A"><span class="dk6"></span><span class="dt6"></span></div>
+ <div class="wt6 a" style="left:22px;top:448px;display:flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:50%;background:url(assets/av/wei.jpg) 58% 18%/auto 210%;flex:none"></span><span style="height:54px;padding:0 20px;display:flex;align-items:center;gap:8px;${RB}">${[0,1,2].map(()=>'<i style="width:11px;height:11px;border-radius:50%;background:#9A9A9A"></i>').join('')}</span><span style="font:500 16px Inter;color:#8A8A8A">Wei is typing…</span></div>
+ <div class="a" style="left:18px;right:18px;bottom:18px;height:74px;border-radius:37px;box-shadow:inset 0 0 0 1px #3A3A3A;background:#262626"><div class="cp6 a" style="left:28px;right:100px;top:0;height:74px;display:flex;align-items:center;font:500 21px Inter;color:#F4F4F4;white-space:nowrap;overflow:hidden"></div><div class="snd6 a" style="right:8px;top:8px;width:58px;height:58px;border-radius:50%;background:${G1};display:flex;align-items:center;justify-content:center">${SV('send',26,'#141414',2.2)}</div></div>`;
+const NB6=MP6.querySelector('.nb6'),SH6=MP6.querySelector('.sh6'),DS6=MP6.querySelector('.ds6'),DK6=MP6.querySelector('.dk6'),DT6=MP6.querySelector('.dt6'),WT6=MP6.querySelector('.wt6'),CP6=MP6.querySelector('.cp6'),SND6=MP6.querySelector('.snd6');
+const FUP='Saw you watched the demo. Free for a call on Thursday?';
 const T_H1=HL(S6.c,[[['See'],['exactly']],[['what',G2],['they',G2],['opened.',G2]]],CH,96,96);
 const T_H2=HL(S6.c,[[['So'],['your']],[['follow-up',G2],['lands.',G2]]],CH,96,96);
-const FIG=n=>`assets/fig/${n}.png`;const KO=402/440;
-function phone(parent){const p=mk('div','ph',parent);const s=mk('div','scr',p);mk('div','isl',p);mk('div','btn',p,'left:-4px;top:190px;height:64px');mk('div','btn',p,'left:-4px;top:272px;height:64px');mk('div','btn',p,'right:-4px;top:230px;height:100px');return {p,s};}
-function placeP(P,o){P.p.style.transform=`translate(${o.x-215}px,${o.y-451}px) perspective(2200px) rotateY(${o.ry||0}deg) rotateZ(${o.rz||0}deg) scale(${o.s})`;}
-function scr(P,name,iw,ih,sc){const w=mk('div','a',P.s,'inset:0;background:#1C1C1C;overflow:hidden');const im=mk('div','a',w,`left:0;top:0;width:${(iw*sc).toFixed(2)}px;height:${(ih*sc).toFixed(2)}px;background:url(${FIG(name)}) 0 0/100% 100%`);Object.assign(w,{im,n:name,iw,ih,sc});return w;}
-function piece(w,r,rad,cc){const s=w.sc;const css=`left:${(r[0]*s).toFixed(2)}px;top:${(r[1]*s).toFixed(2)}px;width:${(r[2]*s).toFixed(2)}px;height:${(r[3]*s).toFixed(2)}px;`;
- if(cc)mk('div','a',w.im,css+'background:'+cc);return mk('div','a',w.im,css+`border-radius:${rad*s}px;background:url(${FIG(w.n)}) ${(-r[0]*s).toFixed(2)}px ${(-r[1]*s).toFixed(2)}px/${(w.iw*s).toFixed(2)}px ${(w.ih*s).toFixed(2)}px;transform-origin:50% 50%`);}
-const PH=phone(S6.c);PH.p.style.zIndex=3;
-const MS0=scr(PH,'o_msg',440,956,KO);const MTY=piece(MS0,[22,764,300,34],0,'#252525');const MSB=piece(MS0,[344,887,80,32],8,'#1C1C1C');
-const MS1=scr(PH,'o_msg_sending',440,956,KO);const MBU=piece(MS1,[212,596,214,72],12,'#1C1C1C');MBU.style.transformOrigin='100% 100%';
-const MS2=scr(PH,'o_msg_sent',440,956,KO);
-const ACT=mk('div','a',S6.c,`left:560px;top:395px;height:50px;padding:0 22px 0 8px;border-radius:25px;background:${CH};color:${CR};display:flex;align-items:center;gap:12px;font:600 21px Inter;white-space:nowrap;z-index:4`,`<span style="width:36px;height:36px;border-radius:50%;background:url(assets/av/wei.jpg) 58% 18%/auto 210%"></span>Wei Chen · just now`);
-const NT=[['file',C_PDF,'Opened','Company overview','PDF · read 8 of 8 pages',24.75],['bars',C_XLS,'Viewed','Financial report','Spreadsheet · 3 sheets',25.1],['play',C_PUR,'Watched','Product demo','Video · 1:24 of 1:24',25.45],['link',C_DOC,'Clicked','Website','novarobotics.com',25.8]].map((n,i)=>{
- const d=mk('div','a act',S6.c,'',`<div class="a" style="left:18px;top:18px;width:68px;height:68px;border-radius:20px;background:${n[1]};display:flex;align-items:center;justify-content:center">${SV(n[0],32,'#fff',2.4)}</div><div class="a" style="left:104px;top:18px;font:500 24px Inter;color:#6B6455;white-space:nowrap">${n[2]} <b style="color:#1C1C1C;font-weight:600">${n[3]}</b></div><div class="a" style="left:104px;top:56px;font:500 20px Inter;color:#9C9586;white-space:nowrap">${n[4]}</div>${i==2?`<svg class="a" style="right:20px;top:26px" width="52" height="52" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="#EEE8DB" stroke-width="6"/><circle id="ring" cx="28" cy="28" r="23" fill="none" stroke="${C_PUR}" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 28 28)"/></svg>`:`<div class="a" style="right:24px;top:36px;width:32px;height:32px;border-radius:50%;background:${n[1]};display:flex;align-items:center;justify-content:center">${SV('check',18,'#fff',3.2)}</div>`}`);
- d._t=n[5];d._y=470+i*122;d._b=BU(S6.c,560,d._y+52,[n[1]],n[5]+.1,{R:120,n:0,seed:120+i});return d;});
-const TAP=mk('div','a',S6.c,'left:0;top:0;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.9);z-index:9');
-const SNB=BU(S6.c,630,1000,[G1],27.45,{R:260,n:0});
+T_H1.style.zIndex=T_H2.style.zIndex=6;
+const TF6=mk('div','a',S6.c,`left:0;top:0;width:1080px;height:420px;z-index:5;background:linear-gradient(180deg,${CR} 0,${CR} 300px,rgba(245,241,232,0) 420px)`);
+const SNB=BU(S6.c,600,900,[G1],27.5,{R:300,n:0,seed:131});
 
 // ===== S7 · END CARD =====
 CSH=-.755;
@@ -260,6 +290,7 @@ function render(T){let t=T;
   MSG.forEach((d,i)=>{const ty=d._typ;const ti=EB(sg(t,d._t-.42,d._t-.25));const on=t>=d._t-.42&&t<d._t;vis(ty,on);ty.style.transform=`scale(${ti})`;
    if(on)[...ty.children].forEach((s,j)=>{s.style.transform=`translateY(${(-8*Math.max(0,Math.sin((t*9)-j*.9))).toFixed(1)}px)`;});
    const p=EB(sg(t,d._t,d._t+.42));vis(d,p>0);d.style.transform=`translateY(${lr(24,0,p)}px) scale(${lr(.55,1,p)})`;d.style.opacity=cl(p*2);
+   if(d._r){const k=sg(t,d._t,d._t+.5);d.style.transform=`translateY(${lr(150,0,EOQ(k)).toFixed(1)}px) rotate(${lr(-6,0,EB(k)).toFixed(2)}deg) scale(${lr(.4,1,EB(k)).toFixed(3)})`;d.style.opacity=cl(k*4);const g=sg(t,d._t+.25,d._t+1.2);d.style.boxShadow=`0 0 ${lr(90,34,g).toFixed(0)}px ${lr(12,0,g).toFixed(0)}px rgba(211,175,55,${lr(.85,.35,g).toFixed(2)})`;d._sh.style.transform=`translateX(${lr(-220,820,EIO(sg(t,d._t+.3,d._t+.85))).toFixed(0)}px) skewX(-12deg)`;}
    if(d._av){const a=EB(sg(t,d._t-.42,d._t-.15));d._av.style.transform=`scale(${a})`;}});
   {const p=EOQ(sg(t,7.05,7.35));SEEN.style.opacity=p;SEEN.style.transform=`translateY(${lr(10,0,p)}px)`;}}
  // ---- S2 add everything once
@@ -308,18 +339,32 @@ function render(T){let t=T;
   DF.querySelectorAll('.fbar').forEach((b,i)=>{b.style.transform=`scaleY(${EB(sg(t,22.9+i*.07,23.3+i*.07)).toFixed(3)})`;});$('rev').textContent='+'+Math.round(182*EO(sg(t,22.9,23.9)))+'%';
   DP.querySelectorAll('.dpr').forEach((r,i)=>{const k=EOQ(sg(t,22.9+i*.1,23.3+i*.1));r.style.opacity=k;r.style.transform=`translateX(${lr(20,0,k)}px)`;});}
  RSH=0;t=T;
- // ---- S6 know what was opened: the real Connection detail screen
- if(t>24.15&&t<29.0){S6.c.style.transform=`scale(${kf(t,[[24.2,{s:1.05}],[24.8,{s:1}],[28.3,{s:1.03}]]).s})`;
+ // ---- S6 know what was opened: the Connection detail page on a desktop
+ if(t>24.15&&t<29.0){S6.c.style.transform=`scale(${kf(t,[[24.2,{s:1.05}],[24.8,{s:1}],[28.3,{s:1.02}]]).s})`;
   rHL(T_H1,t,'t1',26.05,.75);rHL(T_H2,t,'t2',28.2,.8);
-  const pp=kf(t,[[24.2,{x:330,y:1750,rz:12,s:.86}],[24.85,{x:330,y:905,rz:-2,s:.86},EOQ],[26.3,{x:330,y:905,rz:-2,s:.86}],[26.85,{x:540,y:905,rz:0,s:1}],[40,{x:540,y:905,rz:0,s:1}]]);pp.rz+=Math.sin(t*.9)*.4;placeP(PH,pp);
-  const out=k=>EI(sg(t,26.25+k*.05,26.7+k*.05));
-  {const p=EB(sg(t,24.6,25.0));ACT.style.transform=`translateX(${lr(-40,0,p)+700*out(0)}px) scale(${lr(.7,1,p)})`;ACT.style.opacity=cl(p*2)*(1-out(0));}
-  NT.forEach((d,i)=>{const p=EB(sg(t,d._t,d._t+.45));const o=out(i+1);d.style.transform=`translate(${(560+lr(90,0,p)+700*o).toFixed(1)}px,${d._y}px) scale(${lr(.75,1,p)})`;d.style.opacity=cl(p*2)*(1-o);});
-  $('ring').setAttribute('stroke-dashoffset',(144.5*(1-EIO(sg(t,25.55,26.1)))).toFixed(1));
-  MTY.style.clipPath=`inset(0 ${(100*(1-sg(t,26.8,27.25))).toFixed(1)}% 0 0)`;MSB.style.transform=`scale(${press(t,27.42)})`;
-  const s1=sg(t,27.5,27.62),s2=sg(t,28.0,28.15);vis(MS1,s1>0&&s2<1);MS1.style.opacity=s1;vis(MS2,s2>0);MS2.style.opacity=s2;
-  {const k=EB(sg(t,27.5,27.9));MBU.style.transform=`translateY(${lr(30,0,k)}px) scale(${lr(.85,1,k)})`;}
-  {const tp=t>=26.95&&t<27.7;vis(TAP,tp);if(tp){const k=EIO(sg(t,26.95,27.3));const pr=Math.max(0,1-Math.abs(t-27.42)/.12);TAP.style.transform=`translate(${lr(900,690,k)-35}px,${lr(1380,1293,k)-35}px) scale(${1-.25*pr})`;TAP.style.opacity=cl(sg(t,26.95,27.1))*(1-sg(t,27.55,27.7));}}}
+  const cm=kf(t,[[24.2,{fx:800,fy:560,z:.53,cy:1800}],[24.7,{fx:800,fy:560,z:.53,cy:880},EOQ],[24.8,{fx:800,fy:560,z:.53,cy:880}],[25.35,{fx:610,fy:594,z:1.3,cy:860}],[26.2,{fx:610,fy:594,z:1.3,cy:860}],[26.75,{fx:1255,fy:630,z:1.3,cy:880}],[28.4,{fx:1255,fy:630,z:1.36,cy:880}]]);
+  const fl=Math.sin(t*1.1)*4;RIG.style.transform=`translate(${(540-cm.fx*cm.z).toFixed(1)}px,${(cm.cy-cm.fy*cm.z+fl).toFixed(1)}px) scale(${cm.z.toFixed(4)})`;
+  TF6.style.opacity=cl((cm.z-.53)/.5).toFixed(3);
+  EN6.forEach(x=>{const q=EOQ(sg(t,24.3+x.dataset.d*.07,24.7+x.dataset.d*.07));x.style.opacity=cl(q*1.4).toFixed(3);x.style.transform=`translateY(${lr(26,0,q)}px)`;});
+  let n=0;NT.forEach((d,i)=>{const p=EB(sg(t,d._t,d._t+.45));d.style.opacity=cl(p*2).toFixed(3);d.style.transform=`translateX(${lr(160,0,p).toFixed(1)}px) scale(${lr(.8,1,p).toFixed(3)})`;
+   const g=1-sg(t,d._t+.2,d._t+1.1);d.style.boxShadow=t>d._t?`inset 0 0 0 2px ${d._c}${Math.round(g*255).toString(16).padStart(2,'0')},0 0 ${(40*g).toFixed(0)}px ${d._c}${Math.round(g*110).toString(16).padStart(2,'0')}`:'none';
+   if(d._ck)d._ck.style.transform=`scale(${EB(sg(t,d._t+.25,d._t+.6)).toFixed(3)})`;if(t>=d._t+.2)n++;});
+  RG6.setAttribute('stroke-dashoffset',(144.5*(1-EIO(sg(t,25.7,26.15)))).toFixed(1));
+  CN6.textContent=`${n} of 4 opened · last activity just now`;LV6.style.opacity=(.35+.65*Math.abs(Math.sin(t*4))).toFixed(2);
+  {const e=t>=25.2;ST6.innerHTML=`<i style="width:9px;height:9px;border-radius:50%;background:${e?'#4ADE80':'#E9C95E'}"></i>${e?'Engaged':'Pending'}`;ST6.style.background=e?'rgba(34,197,94,.16)':'rgba(211,175,55,.16)';ST6.style.color=e?'#4ADE80':'#E9C95E';}
+  // follow-up: typed, sent, lands
+  {const ty=sg(t,26.75,27.3),sent=t>=27.45;
+   if(t<26.75||sent){CP6.style.justifyContent='flex-start';CP6.innerHTML='<span style="color:#7A7A7A">Write a message…</span>';}
+   else{CP6.style.justifyContent=ty>.55?'flex-end':'flex-start';CP6.innerHTML=FUP.slice(0,Math.round(FUP.length*ty))+`<i style="display:inline-block;width:3px;height:28px;margin-left:3px;background:${G1};opacity:${Math.sin(t*16)>-.3?1:0}"></i>`;}
+   const pr=Math.max(0,1-Math.abs(t-27.42)/.15);SND6.style.transform=`scale(${(1-.14*pr+.08*EB(sg(t,27.3,27.42))*(t<27.42?1:0)).toFixed(3)})`;SND6.style.boxShadow=`0 0 0 ${(14*sg(t,27.42,27.8)).toFixed(1)}px rgba(211,175,55,${(.6*(1-sg(t,27.42,27.8))).toFixed(2)})`;
+   const k=sg(t,27.45,27.92);vis(NB6,k>0);
+   NB6.style.transform=`translateY(${lr(264,0,EOQ(k)).toFixed(1)}px) rotate(${lr(-7,0,EB(k)).toFixed(2)}deg) scale(${lr(.3,1,EB(k)).toFixed(3)})`;NB6.style.opacity=cl(k*4).toFixed(3);
+   const g=sg(t,27.7,28.5);NB6.style.boxShadow=`0 0 ${lr(80,26,g).toFixed(0)}px ${lr(10,0,g).toFixed(0)}px rgba(211,175,55,${lr(.8,.25,g).toFixed(2)})`;
+   SH6.style.transform=`translateX(${lr(-150,560,EIO(sg(t,27.8,28.25))).toFixed(0)}px) skewX(-12deg)`;
+   const dl=t>=27.85,sn=t>=28.0;vis(DS6,dl);DK6.innerHTML=sn?`<span style="display:flex">${SV('check',18,G1,3)}<span style="margin-left:-10px">${SV('check',18,G1,3)}</span></span>`:SV('check',18,'#9A9A9A',3);DT6.textContent=sn?'Seen just now':'Delivered';DT6.style.color=sn?G1:'#9A9A9A';
+   DS6.style.transform=`scale(${sn?lr(1.25,1,EOQ(sg(t,28.0,28.25))):1})`;DS6.style.transformOrigin='100% 50%';
+   const w=EB(sg(t,28.1,28.45));vis(WT6,t>=28.1);WT6.style.transform=`translateY(${lr(20,0,w)}px) scale(${lr(.7,1,w)})`;WT6.style.opacity=cl(w*2);WT6.style.transformOrigin='0 100%';
+   [...WT6.children[1].children].forEach((x,i)=>x.style.transform=`translateY(${(-6*Math.max(0,Math.sin(t*11-i*.9))).toFixed(1)}px)`);}}
  // ---- END
  if(t>28.2){const a=28.745;const m_=EB(sg(t,a,a+.6));const g=$('eA'),gb=$('eB'),tk=$('eT');
   g.setAttribute('transform',`translate(${lr(-120,0,m_)} 0)`);g.style.opacity=cl(m_*2);gb.setAttribute('transform',`translate(${lr(-120,0,EB(sg(t,a+.1,a+.7)))} 0)`);gb.style.opacity=cl(sg(t,a+.1,a+.35));
@@ -329,4 +374,4 @@ function render(T){let t=T;
 }
 window.seek=t=>render(t);
 window.ready=async()=>{await document.fonts.ready;{const r=EK._w[4].getBoundingClientRect();EUL._w=r.width;EUL.style.left=r.left+'px';}
- await Promise.all(['assets/av/cath_lg.jpg','assets/av/wei.jpg','assets/av/demo.jpg','assets/fig/o_msg.png','assets/fig/o_msg_sending.png','assets/fig/o_msg_sent.png'].map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;})));render(0);};
+ await Promise.all(['assets/av/cath_lg.jpg','assets/av/wei.jpg','assets/av/demo.jpg'].map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;})));render(0);};
