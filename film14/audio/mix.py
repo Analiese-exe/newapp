@@ -9,7 +9,7 @@ D=C['duration']; N=int(D*SR); rng=np.random.default_rng(3)
 m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',os.path.join(H,'music.mp3'),'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,dtype=np.float32).reshape(-1,2).T[:, :N].copy()
 m[:, -int(2.5*SR):]*=np.linspace(1,0,int(2.5*SR)); m[:, :int(.3*SR)]*=np.linspace(0,1,int(.3*SR))
 vo=np.zeros(N,np.float32); act=np.zeros(N,np.float32)
-for k,at in C['vo'].items():
+for k,at in ([] if C.get('voseg') else C['vo'].items()):
     x,sr=sf.read(os.path.join(H,'vo',k+'.wav'),dtype='float32'); x=np.interp(np.arange(0,len(x),sr/SR),np.arange(len(x)),x).astype(np.float32)
     x/=np.sqrt(np.mean(x**2))/0.1; i=int(at*SR); x=x[:N-i]; vo[i:i+len(x)]+=x; act[i:i+len(x)]=1
 if C.get('voseg'):
