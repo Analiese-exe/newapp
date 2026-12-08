@@ -93,8 +93,8 @@ function fileIcon(type,col,w=64){const h=w*1.25;return `<div class="fic" style="
 // ===== S0 · HOOK (dark, a ring of time, then the right file is found in a tidy grid) =====
 const S0=scene(0,CH);
 blob(S0.c,540,520,620,'rgba(211,175,55,.20)',1);
-S0.c.insertAdjacentHTML('beforeend',`<svg class="a" width="1080" height="1350" style="left:0;top:0"><g id="hring" transform="rotate(-90 540 455)"><circle cx="540" cy="455" r="370" fill="none" stroke="#262626" stroke-width="6"/><circle id="hr" cx="540" cy="455" r="370" fill="none" stroke="${G1}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2324.8" stroke-dashoffset="2324.8"/></g><circle id="hdot" cx="540" cy="85" r="15" fill="${G1}"/></svg>`);
-const HK1=HL(S0.c,[[['The'],['deal']],[['doesn’t'],['wait.',G1]]],CR,128,322);
+S0.c.insertAdjacentHTML('beforeend',`<svg class="a" width="1080" height="1350" style="left:0;top:0"><g id="hring" transform="rotate(-90 540 560)"><circle cx="540" cy="560" r="470" fill="none" stroke="#262626" stroke-width="6"/><circle id="hr" cx="540" cy="560" r="470" fill="none" stroke="${G1}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2953.1" stroke-dashoffset="2953.1"/></g><circle id="hdot" cx="540" cy="90" r="15" fill="${G1}"/></svg>`);
+const HK1=HL(S0.c,[[['The'],['deal']],[['doesn’t'],['wait.',G1]]],CR,128,427);
 const HK2=HL(S0.c,[[['for'],['you'],['to'],['find']],[['the'],['right',G1],['file.',G1]]],CR,104,130);
 const TT=[['PDF',C_PDF],['XLSX',C_XLS],['MP4',C_PUR],['DOCX',C_DOC],['PDF',C_PDF],['LINK',C_DOC],['XLSX',C_XLS],['MP4',C_PUR],['PDF',C_PDF]];
 const TL=TT.map((f,i)=>{const d=mk('div','a tile',S0.c,'',`<div class="a" style="left:24px;top:24px">${fileIcon(f[0],f[1],54)}</div><div class="a" style="left:24px;top:112px;width:${120+hash(i)*60}px;height:10px;border-radius:5px;background:#353535"></div><div class="a" style="left:24px;top:134px;width:${80+hash(i+5)*50}px;height:10px;border-radius:5px;background:#2C2C2C"></div>`);
@@ -272,9 +272,9 @@ function render(T){let t=T;
  BURSTS.forEach(([b,t0,d])=>rBurst(b,t,t0,d));
  // ---- S0 hook: a ring of time, then the right file is found
  if(t<4){S0.c.style.transform=`scale(${1+.04*sg(t,0,3.4)})`;
-  const pr=EIO(sg(t,.3,1.5)),ro=EI(sg(t,1.4,1.75));$('hr').setAttribute('stroke-dashoffset',(2324.8*(1-pr)).toFixed(1));
-  const ang=-Math.PI/2+pr*Math.PI*2;$('hdot').setAttribute('cx',(540+370*Math.cos(ang)).toFixed(1));$('hdot').setAttribute('cy',(455+370*Math.sin(ang)).toFixed(1));
-  const ri=EOQ(sg(t,.05,.5));$('hring').parentNode.style.opacity=(ri*(1-ro)).toFixed(3);$('hring').parentNode.style.transform=`scale(${lr(.9,1,ri)*lr(1,1.15,ro)})`;$('hring').parentNode.style.transformOrigin='540px 455px';
+  const pr=EIO(sg(t,.3,1.5)),ro=EI(sg(t,1.4,1.75));$('hr').setAttribute('stroke-dashoffset',(2953.1*(1-pr)).toFixed(1));
+  const ang=-Math.PI/2+pr*Math.PI*2;$('hdot').setAttribute('cx',(540+470*Math.cos(ang)).toFixed(1));$('hdot').setAttribute('cy',(560+470*Math.sin(ang)).toFixed(1));
+  const ri=EOQ(sg(t,.05,.5));$('hring').parentNode.style.opacity=(ri*(1-ro)).toFixed(3);$('hring').parentNode.style.transform=`scale(${lr(.9,1,ri)*lr(1,1.15,ro)})`;$('hring').parentNode.style.transformOrigin='540px 560px';
   rKin(HK1,t,.4,1.3,.11);rKin(HK2,t,1.66,3.05,.15);
   const lock=EB(sg(t,2.75,3.1));
   TL.forEach((d,i)=>{const p=EB(sg(t,1.72+i*.045,2.15+i*.045));const dim=i==4?0:EIO(sg(t,2.75,3.0));

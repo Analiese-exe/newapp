@@ -17,7 +17,7 @@ if C.get('voseg'):
     g=0.1/np.sqrt(np.mean(x[np.abs(x)>0.01]**2)); f=int(.01*SR)
     for a0,a1,at in C['voseg']:
         y=x[int(a0*SR):int(a1*SR)].copy()*g; y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f); i=int(at*SR); y=y[:N-i]; vo[i:i+len(y)]+=y; act[i:i+len(y)]=1
-a=np.exp(-2*np.pi*4/SR); duck=1-0.5*np.clip(lfilter([1-a],[1,-a],act),0,1)
+a=np.exp(-2*np.pi*4/SR); duck=1-0.6*np.clip(lfilter([1-a],[1,-a],act),0,1)
 fx=np.zeros(N,np.float32)
 if C.get('sfxFilm'):
     from scipy.interpolate import PchipInterpolator
@@ -33,7 +33,9 @@ for t in C.get('ding',[]):
     x[int(.09*SR):]+=(np.sin(2*np.pi*1760*tt)*np.exp(-tt*5))[:n-int(.09*SR)]*.8; i=int(t*SR); fx[i:i+n]+=x.astype(np.float32)[:N-i]*.07
 for t in C.get('beep',[]):
     n=int(.22*SR); tt=np.arange(n)/SR; x=np.sin(2*np.pi*2350*tt)*np.minimum(1,tt*400)*np.exp(-tt*16); i=int(t*SR); fx[i:i+n]+=x.astype(np.float32)[:N-i]*.08
-mix=m*duck*0.46+np.stack([vo,vo])+np.stack([fx,fx]); mix/=np.abs(mix).max()/0.8
+fx*=0.3
+mix=m*duck*0.3+np.stack([vo,vo])+np.stack([fx,fx])
+va=act>0;rm=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9);print('dB vo',round(rm(vo[va]),1),'music under vo',round(rm((m[0]*duck*0.3)[va]),1),'music alone',round(rm((m[0]*duck*0.3)[~va]),1),'fx peak',round(20*np.log10(np.abs(fx).max()),1),'vo peak',round(20*np.log10(np.abs(vo).max()),1)); mix/=np.abs(mix).max()/0.8
 raw=os.path.join(H,'raw.wav'); sf.write(raw,mix.T,SR)
 r=subprocess.run(['ffmpeg','-hide_banner','-i',raw,'-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(r[r.rfind('{'):r.rfind('}')+1])
 subprocess.run(['ffmpeg','-v','error','-y','-i',raw,'-af',f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true",'-ar','48000',os.path.join(H,'mix.wav')],check=True); os.remove(raw)
