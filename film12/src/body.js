@@ -71,101 +71,66 @@ function rTouch(d,t,path,taps){let q=null;for(let i=0;i<path.length-1;i++)if(t>=
  d.style.transform=`translate(${x-30}px,${y-30}px) scale(${1-.25*cl(pr)})`;d.style.opacity=fi;
  const rp=taps.map(p=>sg(t,p,p+.45)).find(v=>v>0&&v<1);d.style.boxShadow=rp?`0 0 0 ${(rp*26).toFixed(1)}px rgba(255,255,255,${(.35*(1-rp)).toFixed(2)})`:'none';}
 
-// ================= YOUR PHONE (owner) =================
-const P1=phone(WORLD);
-// home screen
-const HOME=mk('div','a',P1.s,'inset:0;background:radial-gradient(420px 380px at 80% 10%,#5B4A22 0%,transparent 70%),radial-gradient(460px 420px at 10% 90%,#3A3226 0%,transparent 70%),linear-gradient(170deg,#2A2620,#141312)');
-mk('div','ps a',HOME,'inset:0',SB());
-const APPS=[['Calendar','cal','#E8E3D8','#C2412D'],['Photos','img','#2C2C2E','#F2C14E'],['Camera','cam','#3A3A3C','#E5E5E5'],['Mail','mail','#2F6FDB','#fff'],['Notes','note','#E9C94A','#3A2F0B'],['Maps','map','#4C8C5A','#fff'],['Wallet','card','#1F1F1F','#E5E5E5'],['Music','music','#D9435A','#fff'],['Weather','cloud','#3E7BD6','#fff'],['PineLeap','pl','#0E0E0E','#F5F1E8'],['Clock','clock','#1A1A1A','#fff'],['Settings','gear','#6B6B70','#fff']];
-const HIC=[];APPS.forEach((a,i)=>{const c=i%4,r=Math.floor(i/4);const x=27+c*92,y=96+r*104;const ic=mk('div','a hic',HOME,`left:${x}px;top:${y}px;width:68px;height:68px;border-radius:17px;background:${a[2]};display:flex;align-items:center;justify-content:center;${a[1]=='pl'?'box-shadow:inset 0 0 0 1px #3a3a3a':''}`,a[1]=='pl'?`<svg width="26" height="38" viewBox="0 0 188 277">${MARK(CR)}</svg>`:SV(a[1],32,a[3],2));
- mk('div','a',HOME,`left:${x-12}px;top:${y+74}px;width:92px;text-align:center;font:500 12px Inter;color:#F2F2F2`,a[0]);HIC.push(ic);});
-const DOCK=mk('div','a',HOME,'left:14px;right:14px;bottom:18px;height:96px;border-radius:34px;background:rgba(255,255,255,.14);backdrop-filter:blur(20px)');
-[['phone','#34C759'],['compass','#2F80ED'],['msg','#34C759'],['music','#FA2D48']].forEach((d,i)=>mk('div','a',DOCK,`left:${16+i*92}px;top:14px;width:68px;height:68px;border-radius:17px;background:${i==1?'#F2F2F7':d[1]};display:flex;align-items:center;justify-content:center`,SV(d[0],32,i==1?'#2F80ED':'#fff',2)));
-const PLI={x:27+1*92,y:96+2*104}; // PineLeap icon rect (68x68)
+// ================= SCREENS (exported 1:1 from the Pineleap MVP Figma file) =================
+const FIG=n=>`assets/fig/${n}.png`;const KO=402/440;
+// a full screen layer holding one Figma frame; sc = scale, ox = horizontal offset
+function scr(P,name,iw,ih,sc,ox=0){const w=mk('div','a',P.s,'inset:0;background:#1C1C1C;overflow:hidden');
+ const im=mk('div','a',w,`left:${ox}px;top:0;width:${(iw*sc).toFixed(2)}px;height:${(ih*sc).toFixed(2)}px;background:url(${FIG(name)}) 0 0/100% 100%`);Object.assign(w,{im,n:name,iw,ih,sc});return w;}
+// a piece of the same frame (source px rect) laid exactly over itself, so it can lift or pop
+function piece(w,r,rad=12,cover=true){const s=w.sc;const css=`left:${(r[0]*s).toFixed(2)}px;top:${(r[1]*s).toFixed(2)}px;width:${(r[2]*s).toFixed(2)}px;height:${(r[3]*s).toFixed(2)}px;`;
+ if(cover)mk('div','a',w.im,css+'background:#1C1C1C');
+ return mk('div','a',w.im,css+`border-radius:${rad*s}px;background:url(${FIG(w.n)}) ${(-r[0]*s).toFixed(2)}px ${(-r[1]*s).toFixed(2)}px/${(w.iw*s).toFixed(2)}px ${(w.ih*s).toFixed(2)}px;transform-origin:50% 50%`);}
+function lift(d,u,amt=.045){d.style.transform=`translateY(${(-6*u).toFixed(2)}px) scale(${1+amt*u})`;d.style.boxShadow=u>.01?`0 ${(18*u).toFixed(1)}px ${(40*u).toFixed(1)}px rgba(0,0,0,${(.55*u).toFixed(2)})`:'none';d.style.zIndex=u>.01?3:1;}
+const press=(t,p)=>1-.05*Math.max(0,1-Math.abs(t-p)/.12);
 
-// app: connections list
-const APP=mk('div','a',P1.s,'inset:0;background:#1C1C1C;transform-origin:0 0');
-const APPI=mk('div','a',APP,'inset:0');
-mk('div','ps a',APPI,'inset:0',SB());
-const AH=mk('div','a',APPI,'left:20px;top:60px;font:600 30px Switzer;letter-spacing:-.02em;color:#fff','Connections');
-const MYQR=mk('div','a',APPI,`right:18px;top:62px;height:40px;padding:0 14px 0 11px;border-radius:20px;border:1.5px solid ${G1};display:flex;align-items:center;gap:7px;font:600 15px Inter;color:#fff;background:rgba(211,175,55,.08)`,SV('qr',18,G1,2)+'My QR');
-const SRCH=mk('div','a',APPI,'left:20px;right:20px;top:118px;height:42px;border-radius:12px;background:#262626;display:flex;align-items:center;gap:9px;padding:0 13px;font:400 15px Inter;color:#7D7D7D',SV('search',17,'#7D7D7D',2)+'Search connections');
-const CHIPS=mk('div','a',APPI,'left:20px;top:174px;display:flex;gap:8px;font:500 13px Inter');
-const CHP=[['All · 24',1],['New',0],['Follow up',0],['Events',0]].map(c=>mk('div','',CHIPS,`padding:7px 13px;border-radius:16px;${c[1]?'background:#F2F2F2;color:#141414':'background:#262626;color:#C9C9C9'}`,c[0]));
-const LIST=mk('div','a',APPI,'left:0;right:0;top:220px;height:560px;overflow:hidden');
-const ROWS=[['kd2','Aisha Rahman','Partnerships · Lumen Health','Viewed your deck','2d'],['rv2','Diego Alvarez','Founder · Tidepool','Booked a call','3d'],['rv3','Hannah Moore','Investor · Northgate','Watched intro video','1w'],['c12','Grace Lin','COO · Brightside','Opened your link','1w'],['c10','Tom Becker','Sales lead · Vantage','Met at SaaS Connect','2w'],['c2','Rosa Mendes','Designer · Fieldnote','Met at Web Summit','3w']];
-function rowHTML(r,isNew){return `<div class="a rav" style="background-image:url(${AVU(r[0])})"></div><div class="a" style="left:80px;top:15px;font:600 16px Inter;color:#fff">${r[1]}</div><div class="a" style="left:80px;top:37px;font:400 13px Inter;color:#9A9A9A;white-space:nowrap">${r[2]}</div><div class="a" style="right:18px;top:16px;font:500 12px Inter;color:${isNew?G1:'#7A7A7A'}">${r[4]}</div>`;}
-const RW=ROWS.map((r,i)=>{const d=mk('div','a lrow',LIST,`top:${i*78}px`,rowHTML(r));mk('div','a',d,'left:80px;right:16px;bottom:0;height:1px;background:#2A2A2A');return d;});
-// the new connection row
-const NEWR=mk('div','a lrow nrow',LIST,'top:0;height:78px',rowHTML(['c4','Marcus Bell','Head of Partnerships · Arclight','','Just now'],1));
-mk('div','a',NEWR,`left:0;top:12px;width:3px;height:54px;border-radius:2px;background:${G1}`);
-const NEWP=mk('div','a',NEWR,`right:18px;top:38px;padding:3px 9px;border-radius:9px;background:rgba(211,175,55,.16);color:${G1};font:600 12px Inter`,'New');
-const NDET=mk('div','a',NEWR,'left:80px;right:16px;top:74px;height:130px;overflow:hidden');
-const ND=[['qr','Scanned your QR code','9:41 AM'],['eye','Opened “Product overview”','9:42 AM']].map((q,i)=>mk('div','a',NDET,`left:0;right:0;top:${i*30}px;height:26px;display:flex;align-items:center;gap:9px;font:500 13px Inter;color:#D4D4D4`,`<span style="width:24px;height:24px;border-radius:7px;background:#2A2A2A;display:flex;align-items:center;justify-content:center">${SV(q[0],14,G1,2)}</span>${q[1]}<span style="margin-left:auto;color:#7A7A7A;font-size:12px">${q[2]}</span>`));
-const FUB=mk('div','a',NDET,`left:0;top:70px;height:40px;padding:0 16px;border-radius:12px;background:${G1};color:#141414;display:flex;align-items:center;gap:8px;font:600 14px Inter`,SV('send',16,'#141414',2.2)+'Follow up');
-const NOTEB=mk('div','a',NDET,'left:132px;top:70px;height:40px;padding:0 14px;border-radius:12px;background:#2A2A2A;color:#E5E5E5;display:flex;align-items:center;gap:8px;font:500 14px Inter',SV('note',16,'#BDBDBD',2)+'Add note');
-const TAB=mk('div','a',APPI,'left:0;right:0;bottom:0;height:86px;background:#161616;border-top:1px solid #262626;display:flex;justify-content:space-around;padding-top:10px');
-[['home','Home'],['target','Goals'],['conn','Connections'],['cal','Events'],['user','Me']].forEach((q,i)=>mk('div','',TAB,`display:flex;flex-direction:column;align-items:center;gap:4px;font:500 10.5px Inter;color:${i==2?'#fff':'#777'}`,SV(q[0],22,i==2?G1:'#777',2)+q[1]));
-mk('div','a',APP,'left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#E5E5E5;z-index:5');
-// QR sheet
-const DIM=mk('div','a',P1.s,'inset:0;background:#000;pointer-events:none');
-const SHEET=mk('div','a',P1.s,'left:0;right:0;top:44px;height:830px;border-radius:30px 30px 0 0;background:#1E1E1E;box-shadow:0 -10px 40px rgba(0,0,0,.4)');
-mk('div','a',SHEET,'left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:#4A4A4A');
-mk('div','a',SHEET,'right:18px;top:18px;width:30px;height:30px;border-radius:15px;background:#2C2C2C;display:flex;align-items:center;justify-content:center',SV('x',15,'#BDBDBD',2.4));
-const SAV=mk('div','a',SHEET,`left:157px;top:36px;width:88px;height:88px;border-radius:50%;background:url(${AVU('cath_lg')}) center 22%/cover;box-shadow:0 0 0 3px #1E1E1E,0 0 0 5px rgba(211,175,55,.6)`);
-const SNM=mk('div','a',SHEET,'left:0;right:0;top:136px;text-align:center;font:600 25px Inter;color:#fff;letter-spacing:-.01em','Catherine Johnson');
-const SRL=mk('div','a',SHEET,'left:0;right:0;top:170px;text-align:center;font:400 14px Inter;color:#A3A3A3','Founder · Nova Robotics');
-const QRC=mk('div','a',SHEET,`left:86px;top:206px;width:230px;height:230px;border-radius:18px;border:1.5px solid ${G1};background:#232323`);
-const QRL=qrLive(QRC,180,'#FFFFFF');QRL.style.left='24px';QRL.style.top='24px';
-const QSH=mk('div','a',QRC,'inset:0;border-radius:17px;overflow:hidden');const QSL=mk('div','a',QSH,'top:-40px;width:70px;height:320px;background:linear-gradient(90deg,rgba(211,175,55,0),rgba(246,222,138,.55),rgba(211,175,55,0));transform:rotate(18deg)');
-const STX=mk('div','a',SHEET,'left:0;right:0;top:458px;text-align:center;font:500 15.5px Inter;color:#F2F2F2','Scan this QR code to view my profile.');
-const SLK=mk('div','a',SHEET,'left:26px;right:26px;top:494px;height:40px;border-radius:11px;background:#262626;border:1px solid #333;display:flex;align-items:center;padding:0 13px;font:400 14px Inter;color:#CFCFCF;justify-content:space-between','pineleap.co/r/x8j9q2'+SV('copy',16,'#BDBDBD',2));
-const SAD=mk('div','a',SHEET,'left:14px;right:14px;top:668px;height:56px;border-radius:14px;background:#262626;display:flex;align-items:center;gap:12px;padding:0 14px',`<span style="width:32px;height:32px;border-radius:8px;background:#333;display:flex;align-items:center;justify-content:center">${SV('cam',16,'#D4D4D4',2)}</span><span style="font:500 14px Inter;color:#fff;line-height:1.25">Add photos &amp; notes<br><span style="font:400 12px Inter;color:#9A9A9A">For anyone who’s scanned your code</span></span><span style="margin-left:auto">${SV('chevD',16,'#BDBDBD',2)}</span>`);
-const SDN=mk('div','a',SHEET,'left:14px;right:14px;top:736px;height:48px;border-radius:13px;background:#E6E6E6;color:#161616;display:flex;align-items:center;justify-content:center;font:500 16px Inter','Done');
-const SEL=[SAV,SNM,SRL,QRC,STX,SLK,SAD,SDN];
-// notification banner
-const BAN=mk('div','a',P1.s,'left:10px;right:10px;top:10px;height:78px;border-radius:22px;background:rgba(58,58,60,.92);backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:8',`<div class="a" style="left:12px;top:15px;width:44px;height:44px;border-radius:11px;background:#0E0E0E;box-shadow:inset 0 0 0 1px #3a3a3a;display:flex;align-items:center;justify-content:center"><svg width="17" height="25" viewBox="0 0 188 277">${MARK(CR)}</svg></div><div class="a" style="left:66px;top:15px;font:600 14px Inter;color:#fff">New connection</div><div class="a" style="right:14px;top:16px;font:400 12px Inter;color:#A8A8A8">now</div><div class="a" style="left:66px;top:36px;font:400 13.5px/1.3 Inter;color:#E2E2E2;width:300px">Marcus Bell scanned your QR code and<br>opened your profile.</div>`);
+// ---------- YOUR PHONE (Catherine, founder) ----------
+const P1=phone(WORLD);
+const DASH=scr(P1,'o_dash',440,1416,KO);
+const DASHB=piece(DASH,[36,288,368,40],8);
+const CONN=scr(P1,'conn',440,956,KO);
+const CROW=[257,345,433,521].map(y=>piece(CONN,[17,y,406,78],10,false));
+mk('div','a',CONN.im,`left:${16*KO}px;top:${250*KO}px;width:${408*KO}px;height:${356*KO}px;background:#1C1C1C;z-index:0`);CROW.forEach(d=>{d.style.zIndex=2;CONN.im.appendChild(d);});
+const DIM=mk('div','a',P1.s,'inset:0;background:#000');
+const ADD=scr(P1,'o_add',440,956,KO);ADD.style.boxShadow='0 -12px 40px rgba(0,0,0,.45)';
+const ADDB=piece(ADD,[16,819,408,48],8);
+const MOD=mk('div','a',P1.s,'inset:0;box-shadow:0 -12px 40px rgba(0,0,0,.45)');
+const QRS=scr(P1,'o_qr',440,956,KO);MOD.appendChild(QRS);
+const QRP=piece(QRS,[104,272,232,232],14);
+const QSH=mk('div','a',QRP,'inset:0;overflow:hidden;border-radius:inherit');const QSL=mk('div','a',QSH,'top:-40px;width:60px;height:300px;background:linear-gradient(90deg,rgba(211,175,55,0),rgba(246,222,138,.5),rgba(211,175,55,0))');
+const CHK=scr(P1,'o_checking',440,959,KO);MOD.appendChild(CHK);
+const SCN=scr(P1,'o_scanned',440,1035,KO);MOD.appendChild(SCN);
+const SROW=piece(SCN,[14,672,412,66],10);const SDN=piece(SCN,[16,928,408,48],8);
 const T1=touch(P1);
 
-// ================= GUEST PHONE =================
+// ---------- GUEST PHONE (Wei Chen) ----------
 const P2=phone(WORLD);
 const CAM=mk('div','a',P2.s,'inset:0;background:#000');
 const VF=mk('div','a',CAM,'left:0;right:0;top:96px;height:620px;overflow:hidden;background:radial-gradient(160px 120px at 20% 18%,rgba(255,196,120,.55),transparent 70%),radial-gradient(200px 160px at 85% 30%,rgba(255,220,170,.35),transparent 70%),radial-gradient(260px 200px at 60% 95%,rgba(120,90,60,.6),transparent 70%),linear-gradient(180deg,#4A3A2C,#2A221C 60%,#1C1712)');
 const BOK=mk('div','a',VF,'inset:-40px');[[60,90,70,'rgba(255,210,150,.35)'],[330,60,50,'rgba(255,240,210,.3)'],[300,520,90,'rgba(255,190,120,.22)'],[40,470,60,'rgba(255,225,180,.2)'],[200,40,40,'rgba(255,255,255,.18)']].forEach(b=>mk('div','a',BOK,`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[2]}px;border-radius:50%;background:${b[3]};filter:blur(6px)`));
-const HELD=mk('div','a',VF,'left:96px;top:70px;width:210px;height:440px;border-radius:34px;background:#0B0B0B;padding:7px;box-shadow:0 20px 40px rgba(0,0,0,.5);filter:blur(.3px)');
-const HS=mk('div','a',HELD,'inset:7px;border-radius:28px;background:#1E1E1E;overflow:hidden');
-mk('div','a',HS,`left:78px;top:30px;width:40px;height:40px;border-radius:50%;background:url(${AVU('cath_lg')}) center 22%/cover`);
-mk('div','a',HS,'left:0;right:0;top:78px;text-align:center;font:600 11.5px Inter;color:#fff','Catherine Johnson');
-const HQ=mk('div','a',HS,`left:43px;top:104px;width:110px;height:110px;border-radius:9px;border:1px solid ${G1};background:#232323`);mk('div','a',HQ,'left:12px;top:12px',qrSVG(86,'#fff'));
-mk('div','a',HS,'left:14px;right:14px;top:232px;height:18px;border-radius:5px;background:#2A2A2A');mk('div','a',HS,'left:8px;right:8px;top:352px;height:22px;border-radius:7px;background:#E6E6E6');
-const CORN=mk('div','a',VF,'left:0;top:0;width:150px;height:150px');['l t','r t','l b','r b'].forEach(c=>{const [h,v]=c.split(' ');mk('div','a',CORN,`${h=='l'?'left':'right'}:0;${v=='t'?'top':'bottom'}:0;width:28px;height:28px;border-${h=='l'?'left':'right'}:4px solid #FFD60A;border-${v=='t'?'top':'bottom'}:4px solid #FFD60A;border-${v}-${h=='l'?'left':'right'}-radius:10px`.replace(`border-t-l-radius`,'border-top-left-radius').replace(`border-t-r-radius`,'border-top-right-radius').replace(`border-b-l-radius`,'border-bottom-left-radius').replace(`border-b-r-radius`,'border-bottom-right-radius'));});
+const HELD=mk('div','a',VF,'left:96px;top:70px;width:210px;height:440px;border-radius:34px;background:#0B0B0B;box-shadow:0 20px 40px rgba(0,0,0,.5)');
+mk('div','a',HELD,`left:7px;top:7px;right:7px;bottom:7px;border-radius:28px;background:url(${FIG('o_qr')}) 0 0/100% 100%`);
+const CORN=mk('div','a',VF,'left:0;top:0;width:130px;height:130px');['l t','r t','l b','r b'].forEach(c=>{const [h,v]=c.split(' ');const H_=h=='l'?'left':'right',V_=v=='t'?'top':'bottom';mk('div','a',CORN,`${H_}:0;${V_}:0;width:26px;height:26px;border-${H_}:4px solid #FFD60A;border-${V_}:4px solid #FFD60A;border-${V_}-${H_}-radius:10px`);});
 const QCH=mk('div','a',CAM,'left:121px;top:598px;height:38px;padding:0 15px 0 11px;border-radius:19px;background:#FFD60A;color:#1A1A1A;display:flex;align-items:center;gap:7px;font:600 15px Inter;z-index:3',SV('compass',18,'#1A1A1A',2.2)+'pineleap.co');
 mk('div','a',CAM,'left:0;right:0;top:0;height:96px;background:#000',`<div class="ps">${SB()}</div><div class="a" style="left:26px;top:58px">${SV('flash',20,'#fff',2)}</div><div class="a" style="left:50%;top:56px;margin-left:-14px;width:28px;height:28px;border-radius:14px;background:#262626;display:flex;align-items:center;justify-content:center">${SV('chevD',14,'#fff',2.4)}</div>`);
 mk('div','a',CAM,'left:0;right:0;top:716px;bottom:0;background:#000',`<div class="a" style="left:0;right:0;top:12px;text-align:center;font:600 12.5px Inter;letter-spacing:.08em;color:#9A9A9A;word-spacing:18px">VIDEO <span style="color:#FFD60A">PHOTO</span> PORTRAIT</div><div class="a" style="left:50%;top:42px;width:72px;height:72px;margin-left:-36px;border-radius:50%;border:4px solid #fff;padding:4px"><div style="width:100%;height:100%;border-radius:50%;background:#fff"></div></div><div class="a" style="left:40px;top:56px;width:44px;height:44px;border-radius:9px;background:#3A3226"></div>`);
-// browser
+// browser: the guest pages from "02 · Guest experience"
 const BR=mk('div','a',P2.s,'inset:0;background:#1C1C1C');
-const PG=mk('div','a',BR,'left:0;right:0;top:46px;height:1100px');
-const PE=[];const pe=(css,html)=>{const d=mk('div','a',PG,css,html);PE.push(d);return d;};
-pe('left:20px;top:14px',LOGO(26,'#F4F4F4',19));
-pe('right:20px;top:12px;height:32px;padding:0 12px;border-radius:16px;border:1px solid #444;background:#262626;display:flex;align-items:center;gap:6px;font:600 14px Inter;color:#EDEDED',SV('shield',16,'#EDEDED',2)+'Verified');
-const PHC=pe(`left:20px;right:20px;top:62px;height:372px;border-radius:18px;overflow:hidden;background:url(${AVU('cath_lg')}) center 18%/cover`,`<div class="a" style="left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78))"></div><div class="a" style="left:18px;bottom:52px;font:500 25px Inter;color:#fff;display:flex;align-items:center;gap:8px">Catherine Johnson <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 1.5l2.6 2 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3-2.6 2-2.6-2-3.2.3-.9-3.1L2.4 14l1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z" fill="${G1}"/><path d="m8 12 2.6 2.6L16 9.4" stroke="#1C1C1C" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div><div class="a" style="left:18px;bottom:22px;font:500 15px Inter;color:#EDEDED">Founder&nbsp; • &nbsp;Nova Robotics</div>`);
-const PR=[['bldg','Industry','Enterprise software'],['users','Team','12 people'],['pin','Location','San Francisco, CA']].map((r,i)=>pe(`left:20px;right:20px;top:${446+i*70}px;height:62px;border-radius:13px;border:1px solid #333;background:#202020`,`<div class="a" style="left:12px;top:12px;width:38px;height:38px;border-radius:9px;background:#2A2A2A;display:flex;align-items:center;justify-content:center">${SV(r[0],20,G1,1.8)}</div><div class="a" style="left:64px;top:11px;font:400 12px Inter;color:#9A9A9A">${r[1]}</div><div class="a" style="left:64px;top:29px;font:500 16px Inter;color:#fff">${r[2]}</div><div class="a" style="right:14px;top:21px">${SV('chevR',18,'#9A9A9A',2)}</div>`));
-pe('left:22px;top:668px;font:600 12px Inter;letter-spacing:.1em;color:#8E8E8E','SHARED WITH YOU');
-const SH1=pe(`left:20px;right:20px;top:694px;height:74px;border-radius:14px;background:#252525;border:1px solid #3A3A3A`,`<div class="a" style="left:12px;top:13px;width:48px;height:48px;border-radius:11px;background:rgba(211,175,55,.14);display:flex;align-items:center;justify-content:center">${SV('link',22,G1,2)}</div><div class="a" style="left:74px;top:15px;font:600 15.5px Inter;color:#fff">Nova Robotics product overview</div><div class="a" style="left:74px;top:39px;font:400 13px Inter;color:#9A9A9A">novarobotics.com/overview</div><div class="a" style="right:14px;top:26px">${SV('aur',18,'#CFCFCF',2)}</div>`);
-const SH2=pe(`left:20px;right:20px;top:778px;height:74px;border-radius:14px;background:#252525;border:1px solid #3A3A3A`,`<div class="a" style="left:12px;top:13px;width:48px;height:48px;border-radius:11px;background:rgba(211,175,55,.14);display:flex;align-items:center;justify-content:center">${SV('play',20,G1,1.5)}</div><div class="a" style="left:74px;top:15px;font:600 15.5px Inter;color:#fff">Intro video · 2 min</div><div class="a" style="left:74px;top:39px;font:400 13px Inter;color:#9A9A9A">A quick hello from Catherine</div><div class="a" style="right:14px;top:26px">${SV('aur',18,'#CFCFCF',2)}</div>`);
-const BKB=pe('left:20px;right:20px;top:872px;height:52px;border-radius:13px;background:#E6E6E6;color:#161616;display:flex;align-items:center;justify-content:center;gap:10px;font:500 17px Inter','Book an intro call'+SV('arr',18,'#161616',2));
-pe('left:30px;right:30px;top:936px;text-align:center;font:400 12px/1.45 Inter;color:#7A7A7A','You’re seeing this because you scanned a PineLeap QR code.<br>No app or account needed.');
-const SKL=mk('div','a',BR,'left:0;right:0;top:46px;height:740px');[[20,62,362,372],[20,446,362,62],[20,516,362,62],[20,586,362,62]].forEach(r=>mk('div','a skl',SKL,`left:${r[0]}px;top:${r[1]+14}px;width:${r[2]}px;height:${r[3]}px`));
-const URL=mk('div','a',BR,'left:0;right:0;bottom:0;height:96px;background:rgba(28,28,30,.96);border-top:1px solid #2A2A2A');
+const GS=874/904;const PROF=scr(P2,'g_profile',402,904,GS,(402-402*GS)/2);BR.appendChild(PROF);
+const PPH=piece(PROF,[20,124,362,400],16);const PRW=[536,612,688].map(y=>piece(PROF,[20,y,362,68],12));
+const VDB=mk('div','a',PROF.im,`left:${20*GS}px;top:${790*GS}px;width:${362*GS}px;height:${48*GS}px;border-radius:${10*GS}px;background:#E2E2E2;color:#222;display:flex;align-items:center;justify-content:center;gap:9px;font:500 ${(17*GS).toFixed(2)}px Inter;transform-origin:50% 50%`,'View documents'+SV('arr',17,'#222',2));
+const DOCS=scr(P2,'g_docs',402,851,1);BR.appendChild(DOCS);DOCS.style.boxShadow='-20px 0 40px rgba(0,0,0,.4)';
+const DR1=piece(DOCS,[20,216,362,84],0);
+const DOCO=scr(P2,'g_docopen',402,1144,1);BR.appendChild(DOCO);DOCO.style.boxShadow='-20px 0 40px rgba(0,0,0,.4)';
+const DREP=piece(DOCO,[20,212,362,454],4);
+const SKL=mk('div','a',BR,'inset:0;background:#1C1C1C');[[20,62,362,400],[20,524,362,62],[20,598,362,62],[20,672,362,62]].forEach(r=>mk('div','a skl',SKL,`left:${r[0]}px;top:${r[1]+24}px;width:${r[2]}px;height:${r[3]}px`));
+const URL=mk('div','a',BR,'left:0;right:0;bottom:0;height:96px;background:rgba(28,28,30,.97);border-top:1px solid #2A2A2A;z-index:6');
 const UP=mk('div','a',URL,'left:16px;right:16px;top:10px;height:46px;border-radius:14px;background:#2C2C2E;display:flex;align-items:center;justify-content:center;gap:7px;font:500 16px Inter;color:#fff;overflow:hidden',SV('lock',14,'#CFCFCF',2.2)+'pineleap.co');
 mk('div','a',UP,'left:12px;top:13px;font:600 15px Inter;color:#fff','<span style="font-size:12px">A</span>A');mk('div','a',UP,'right:12px;top:13px',SV('refresh',18,'#fff',2));
 const LBAR=mk('div','a',UP,'left:0;bottom:0;height:3px;background:#2F80ED;width:0');
-mk('div','a',URL,'left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#E5E5E5');
-mk('div','ps a',BR,'left:0;right:0;top:0;height:46px;background:#1C1C1C',SB());
 const T2=touch(P2);
 
 // floating chips around the guest phone
-const FCH=[['No app to download',235,690],['No sign-up',860,960]].map(c=>{const d=mk('div','a fchip',WORLD,'',`<span class="ck">${SV('check',18,'#141414',3)}</span>${c[0]}`);d._x=c[1];d._y=c[2];return d;});
+const FCH=[['No app to download',235,690],['No sign-up',860,960]].map(c=>{const d=mk('div','a fchip',WORLD,'',`<span class="ck">${SV('check',20,'#141414',3)}</span>${c[0]}`);d._x=c[1];d._y=c[2];return d;});
 
 // ================= HOOK =================
 const HK=mk('div','a',ST,`inset:0;background:radial-gradient(900px 700px at 50% 105%,rgba(211,175,55,.16),transparent 70%),${CH};overflow:hidden`);
@@ -178,100 +143,86 @@ const HK2=kin(HK,[[['A'],['scan']],[['doesn’t.',G1]]],`top:280px;font-size:150
 const HQR=mk('div','a',HK,`left:410px;top:720px;width:260px;height:260px;border-radius:30px;border:3px solid ${G1};background:#191919;display:flex;align-items:center;justify-content:center`);const HQL=qrLive(HQR,190,CR);HQL.style.left='35px';HQL.style.top='35px';
 const HSL=mk('div','a',HQR,'inset:0;border-radius:28px;overflow:hidden');const HBM=mk('div','a',HSL,`left:0;right:0;height:4px;background:${G1}`);
 
+
 // ================= CAPTIONS =================
-const CAPS=[['1',[[['Open'],['your']],[['QR',G2],['code',G2]]],3.55,10.05],['2',[[['They'],['scan.']],[['No',G2],['app',G2],['needed.',G2]]],10.4,19.95],['3',[[['Your'],['details,']],[['instantly',G2]]],20.35,29.95],['4',[[['Saved'],['for']],[['follow-up',G2]]],30.4,37.85]].map(c=>{
+const CAPS=[['1',[[['Open'],['your']],[['QR',G2],['code',G2]]],3.45,9.95],['2',[[['They'],['scan.']],[['No',G2],['app',G2],['needed.',G2]]],10.3,18.4],['3',[[['Your'],['details,']],[['instantly',G2]]],18.7,26.95],['4',[[['Saved'],['for']],[['follow-up',G2]]],27.3,34.85]].map(c=>{
  const lab=mk('div','a stp',CAPL,'',`<span>${c[0]}</span>STEP ${c[0]} OF 4`);const k=kin(CAPL,c[1],`top:112px;font-size:100px;color:${CH}`);return {lab,k,a:c[2],b:c[3]};});
 
 // ================= END CARD =================
 const END=mk('div','a',ST,`inset:0;background:radial-gradient(1000px 800px at 50% 110%,rgba(211,175,55,.18),transparent 70%),${CH};overflow:hidden`);
-const LS=.34,LX=540-LOCK_W*LS/2,LY=330;
+const LS=.3,LX=540-LOCK_W*LS/2,LY=455;
 END.insertAdjacentHTML('beforeend',`<svg class="a" width="1080" height="1350" style="left:0;top:0;overflow:visible"><defs><clipPath id="ewc"><rect id="ewr" x="0" y="-60" width="0" height="440"/></clipPath></defs><g transform="translate(${LX},${LY}) scale(${LS})"><g id="eA"><path d="${A_TOP} L ${A_BOT.slice(2)} L ${A_END.slice(2)}Z" fill="${CR}"/></g><g id="eB"><path d="${B_TOP} L ${B_BOT.slice(2)} L ${B_END.slice(2)}Z" fill="${CR}"/></g><g id="eT"><path d="${TICK}" transform="translate(116.3 0.06)" fill="${G1}"/></g><g clip-path="url(#ewc)"><path d="${WORD}" fill="${CR}" transform="translate(${WOX},${WOY}) scale(${WS})"/></g></g></svg>`);
-const EK=kin(END,[[['Free'],['account:']],[['pineleap.com',G1]]],`top:520px;font-size:104px;color:${CR}`);
-const EUL=mk('div','a',END,`left:290px;top:752px;height:6px;border-radius:3px;background:${G1};width:0`);
-const ECT=mk('div','a',END,'left:0;right:0;top:812px;text-align:center;font:500 34px Inter;color:rgba(245,241,232,.78);line-height:1.35','Create your free account and<br>scan your first connection.');
-const EBT=mk('div','a',END,`left:50%;top:950px;height:84px;padding:0 44px;border-radius:42px;background:${CR};color:${CH};display:flex;align-items:center;gap:14px;font:600 32px Switzer;transform:translateX(-50%)`,'Get started free'+SV('arr',30,CH,2.6));
+const EK=kin(END,[[['Create'],['your'],['free'],['account']],[['pineleap.com',G1]]],`top:640px;font-size:60px;color:${CR};line-height:1.25`);
+const EUL=mk('div','a',END,`left:290px;top:802px;height:4px;border-radius:2px;background:${G1};width:0`);
 
 // ================= RENDER =================
-const CAMK=[[0,{x:540,y:675,s:1}],[7.55,{x:540,y:675,s:1}],[8.35,{x:540,y:640,s:1.42}],[10.0,{x:540,y:644,s:1.46}],[10.8,{x:540,y:675,s:1}],
- [20.35,{x:540,y:675,s:1}],[21.15,{x:540,y:700,s:1.34}],[22.7,{x:540,y:712,s:1.36}],[23.8,{x:540,y:846,s:1.34}],[27.3,{x:540,y:852,s:1.38}],[28.2,{x:540,y:675,s:1}],
- [33.5,{x:540,y:675,s:1}],[34.3,{x:540,y:664,s:1.6}],[36.9,{x:540,y:672,s:1.58}],[37.7,{x:540,y:675,s:1}]];
-const P1K=[[3.05,{x:540,y:1820,s:.98,ry:0,rz:9,b:0}],[3.95,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[10.2,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[11.0,{x:318,y:880,s:.8,ry:16,rz:-3,b:0}],
- [15.3,{x:326,y:884,s:.8,ry:16,rz:-3,b:0}],[16.1,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6},EI],[30.15,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6}],[30.8,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[43,{x:540,y:860,s:1,ry:0,rz:0,b:0}]];
-const P2K=[[10.25,{x:1480,y:900,s:.9,ry:-24,rz:9,b:6}],[11.15,{x:770,y:872,s:.9,ry:-12,rz:3,b:0},EOQ],[15.3,{x:762,y:868,s:.9,ry:-12,rz:3,b:0}],[16.2,{x:540,y:860,s:1,ry:0,rz:0,b:0}],
- [30.1,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[30.7,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7},EI],[43,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7}]];
+const CAMK=[[0,{x:540,y:675,s:1}],[7.3,{x:540,y:675,s:1}],[8.1,{x:540,y:647,s:1.42}],[9.9,{x:540,y:652,s:1.45}],[10.6,{x:540,y:675,s:1}],
+ [18.7,{x:540,y:675,s:1}],[19.5,{x:540,y:725,s:1.3}],[20.6,{x:540,y:735,s:1.3}],[21.2,{x:540,y:950,s:1.3}],[21.8,{x:540,y:955,s:1.3}],[22.35,{x:540,y:690,s:1.3}],[23.4,{x:540,y:695,s:1.3}],[23.95,{x:540,y:734,s:1.32}],[24.6,{x:540,y:738,s:1.32}],[25.5,{x:540,y:862,s:1.32}],[26.1,{x:540,y:866,s:1.32}],[26.9,{x:540,y:675,s:1}],
+ [28.9,{x:540,y:675,s:1}],[29.7,{x:540,y:872,s:1.5}],[31.2,{x:540,y:876,s:1.5}],[31.85,{x:540,y:675,s:1}],[32.9,{x:540,y:675,s:1}],[33.6,{x:540,y:596,s:1.5}],[35.2,{x:540,y:602,s:1.5}]];
+const P1K=[[2.95,{x:540,y:1820,s:.98,ry:0,rz:9,b:0}],[3.85,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[10.1,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[10.9,{x:318,y:880,s:.8,ry:16,rz:-3,b:0}],
+ [14.7,{x:326,y:884,s:.8,ry:16,rz:-3,b:0}],[15.5,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6},EI],[27.1,{x:-330,y:900,s:.74,ry:24,rz:-8,b:6}],[27.75,{x:540,y:860,s:1,ry:0,rz:0,b:0},EOQ],[40,{x:540,y:860,s:1,ry:0,rz:0,b:0}]];
+const P2K=[[10.15,{x:1480,y:900,s:.9,ry:-24,rz:9,b:6}],[10.95,{x:770,y:872,s:.9,ry:-12,rz:3,b:0},EOQ],[14.7,{x:762,y:868,s:.9,ry:-12,rz:3,b:0}],[15.5,{x:540,y:860,s:1,ry:0,rz:0,b:0}],
+ [27.05,{x:540,y:860,s:1,ry:0,rz:0,b:0}],[27.65,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7},EI],[40,{x:1500,y:880,s:.9,ry:-20,rz:10,b:7}]];
+const slideUp=(el,t,a,b)=>{const k=EOQ(sg(t,a,a+.5)),o=EIO(sg(t,b,b+.5));const v=k*(1-o);vis(el,v>0);el.style.transform=`translateY(${(874*(1-v)).toFixed(1)}px)`;return v;};
+const pushIn=(el,under,t,a)=>{const k=EOQ(sg(t,a,a+.5));vis(el,k>0);el.style.transform=`translateX(${(402*(1-k)).toFixed(1)}px)`;if(under&&k>0){under.style.transform=`translateX(${(-110*k).toFixed(1)}px)`;under.style.filter=`brightness(${(1-.4*k).toFixed(3)})`;}return k;};
 function render(t){
- // camera + gentle float so nothing sits still
  const c=kf(t,CAMK,ECAM);const fl=Math.sin(t*1.3)*5;
  WORLD.style.transform=`translate(${540-c.x*c.s}px,${675-c.y*c.s+fl}px) scale(${c.s})`;GRID.style.transform=`translate(${-t*6%36}px,${-t*4%36}px)`;
- const p1=kf(t,P1K),p2=kf(t,P2K);p1.rz+=Math.sin(t*.9)*.5;p2.rz+=Math.sin(t*.8+1)*.5;placeP(P1,p1);placeP(P2,p2);vis(P1.p,t>3&&p1.x>-400);vis(P2.p,t>10.2&&p2.x<1500);
- // --- P1 screens
- const la=4.55; // app launch
- vis(HOME,t<la+.55);const hk=EOQ(sg(t,la,la+.5));HOME.style.transform=`scale(${1+.12*hk})`;HOME.style.transformOrigin=`${PLI.x+34}px ${PLI.y+34}px`;HOME.style.filter=hk>0?`brightness(${1-.5*hk})`:'';
- HIC.forEach((ic,i)=>{const k=EB(sg(t,3.35+i*.03,3.85+i*.03));ic.style.transform=`scale(${lr(.6,1,k)})`;ic.style.opacity=cl(k*1.5);});
- HIC[9].style.transform+=` scale(${1-.1*Math.max(0,1-Math.abs(t-4.42)/.12)})`;
- vis(APP,t>=la);if(t>=la){const k=hk;const ix=PLI.x,iy=PLI.y;APP.style.clipPath=`inset(${lr(iy,0,k)}px ${lr(402-ix-68,0,k)}px ${lr(874-iy-68,0,k)}px ${lr(ix,0,k)}px round ${lr(17,52,k)}px)`;
-  APPI.style.transform=`translate(${lr(ix+34-201,0,k)}px,${lr(iy+34-437,0,k)}px) scale(${lr(.35,1,k)})`;APPI.style.transformOrigin='201px 437px';}
- // list build
- [AH,MYQR,SRCH,CHIPS].forEach((e,i)=>{const k=EOQ(sg(t,la+.3+i*.06,la+.8+i*.06));e.style.opacity=k;e.style.transform=`translateY(${lr(14,0,k)}px)`;});
- const ins=EOQ(sg(t,32.7,33.3)); // new row insertion
- const ex=EIO(sg(t,34.5,35.2)); // new row expands
- RW.forEach((r,i)=>{const k=EOQ(sg(t,la+.45+i*.07,la+.95+i*.07));r.style.opacity=k;r.style.transform=`translateY(${lr(24,0,k)+ins*78+ex*120}px)`;});
- vis(NEWR,t>=32.6);NEWR.style.height=(78+ex*120)+'px';NEWR.style.transform=`translateX(${lr(60,0,ins)}px)`;NEWR.style.opacity=ins;
- NEWR.style.background=`rgba(211,175,55,${(.07*ins).toFixed(3)})`;NEWP.style.transform=`scale(${EB(sg(t,33.1,33.5))})`;
- ND.forEach((d,i)=>{const k=EOQ(sg(t,34.8+i*.15,35.3+i*.15));d.style.opacity=k;d.style.transform=`translateX(${lr(16,0,k)}px)`;});
- [FUB,NOTEB].forEach((d,i)=>{const k=EB(sg(t,35.2+i*.12,35.7+i*.12));d.style.transform=`scale(${lr(.7,1,k)*(1-.07*Math.max(0,1-Math.abs(t-36.25)/.12)*(i==0))})`;d.style.opacity=cl(k*1.4);d.style.transformOrigin='0 50%';});
- CHP[1].style.background=t>33.2?'rgba(211,175,55,.18)':'#262626';CHP[1].style.color=t>33.2?G1:'#C9C9C9';CHP[1].textContent=t>33.2?'New · 1':'New';
- MYQR.style.transform+=` scale(${1-.08*Math.max(0,1-Math.abs(t-5.95)/.12)})`;
- // sheet: up at 6.05, down at 31.95
- const su=EOQ(sg(t,6.05,6.6)),sd=EIO(sg(t,31.95,32.45)),sv=su*(1-sd);
- vis(SHEET,sv>0);SHEET.style.transform=`translateY(${lr(860,0,sv)}px)`;DIM.style.opacity=.55*sv;vis(DIM,sv>0);
- APPI.style.filter=sv>0?`brightness(${1-.25*sv})`:'';if(t>=la+.5){APPI.style.transform=`scale(${1-.06*sv})`;APPI.style.transformOrigin='201px 0';APPI.style.borderRadius=(sv*24)+'px';}
- SEL.forEach((e,i)=>{if(e===QRC)return;const k=EOQ(sg(t,6.12+i*.045,6.6+i*.045));e.style.opacity=k;e.style.transform=`translateY(${lr(16,0,k)}px)`;});
- {const k=EB(sg(t,6.2,6.75));QRC.style.transform=`scale(${lr(.8,1,k)})`;QRC.style.opacity=cl(k*1.5);rQR(QRL,sg(t,6.35,7.5));}
- QSL.style.transform=`translateX(${lr(-120,330,EIO(sg(t,8.45,9.35)))}px) rotate(18deg)`;vis(QSL,t>8.4&&t<9.4);
- QRC.style.borderColor=G1;
- // banner
- const bi=EB(sg(t,31.05,31.55)),bo=EI(sg(t,32.55,32.9));vis(BAN,bi>0&&bo<1);BAN.style.transform=`translateY(${lr(-110,0,bi)+lr(0,-110,bo)}px)`;
- rTouch(T1,t,[[3.95,330,560],[4.42,PLI.x+34,PLI.y+40],[4.7,PLI.x+34,PLI.y+40],[5.5,250,140],[5.95,330,83],[6.2,330,83]],[4.42,5.95]);
- if(t>31){rTouch(T1,t,[[31.5,250,900],[31.9,201,804],[32.2,201,804]],[31.9]);}
- if(t>35.6){rTouch(T1,t,[[35.6,330,520],[36.25,140,384],[36.7,140,384]],[36.25]);}
- // --- P2 screens: camera → browser
- const bx=EOQ(sg(t,13.45,13.95));vis(CAM,t<13.95);vis(BR,t>=13.45);
+ const p1=kf(t,P1K),p2=kf(t,P2K);p1.rz+=Math.sin(t*.9)*.5;p2.rz+=Math.sin(t*.8+1)*.5;placeP(P1,p1);placeP(P2,p2);vis(P1.p,t>2.9&&p1.x>-400);vis(P2.p,t>10.1&&p2.x<1500);
+ // ---- your phone: Dashboard → Add a connection → Show my QR code
+ vis(DASH,t<20);vis(CONN,t>=20);
+ DASHB.style.transform=`scale(${press(t,4.55)})`;ADDB.style.transform=`scale(${press(t,5.95)})`;
+ const av=slideUp(ADD,t,4.7,99)*(t<6.7?1:0);vis(ADD,t>=4.7&&t<6.7);
+ const mv=slideUp(MOD,t,6.1,32.1);
+ const dv=Math.max(av,mv);vis(DIM,dv>0);DIM.style.opacity=.5*dv;
+ {const k=EB(sg(t,6.45,7.0));QRP.style.transform=`scale(${lr(.78,1,k)})`;QRP.style.opacity=cl(k*1.6);}
+ QSL.style.transform=`translateX(${lr(-90,240,EIO(sg(t,8.3,9.1)))}px) rotate(18deg)`;vis(QSL,t>8.25&&t<9.15);
+ const ck=sg(t,28.2,28.45),sk=sg(t,29.0,29.25);vis(CHK,ck>0&&sk<1);CHK.style.opacity=ck;vis(SCN,sk>0);SCN.style.opacity=sk;
+ SCN.im.style.transform=`translateY(${(-71.6*EIO(sg(t,29.7,30.3))).toFixed(2)}px)`;
+ {const a=29.6;const u=EIO(sg(t,a,a+.4))*(1-EIO(sg(t,31.2,31.6)));lift(SROW,u,.05);}
+ SDN.style.transform=`scale(${press(t,32.0)})`;
+ // Connections: rows arrive, Wei Chen lifts
+ CROW.forEach((d,i)=>{const k=EOQ(sg(t,32.35+i*.08,32.85+i*.08));d.style.opacity=k;const u=i==0?EIO(sg(t,33.7,34.1)):0;d.style.transform=`translateY(${(lr(30,0,k)-6*u).toFixed(2)}px) scale(${1+.05*u})`;d.style.boxShadow=u>.01?`0 ${18*u}px ${40*u}px rgba(0,0,0,${.55*u})`:'none';d.style.zIndex=i==0?4:2;});
+ rTouch(T1,t,[[3.95,300,560],[4.55,201,281],[4.8,201,281],[5.45,250,600],[5.95,201,770],[6.2,201,770]],[4.55,5.95]);
+ if(t>31.3)rTouch(T1,t,[[31.4,300,700],[32.0,201,798],[32.3,201,798]],[32.0]);
+ // ---- guest phone: camera → browser (profile → documents → document)
+ const bx=EOQ(sg(t,13.15,13.65));vis(CAM,t<13.65);vis(BR,t>=13.15);
  const hj=Math.sin(t*2.1)*4,hj2=Math.cos(t*1.7)*3;HELD.style.transform=`translate(${hj}px,${hj2}px) rotate(${-5+Math.sin(t*1.3)*1.2}deg) perspective(900px) rotateX(${8+Math.sin(t)*2}deg)`;
  BOK.style.transform=`translate(${hj*1.6}px,${hj2*1.6}px)`;
- const cc=EB(sg(t,11.95,12.35));vis(CORN,t>11.9);CORN.style.left=(126+hj)+'px';CORN.style.top=(161+hj2)+'px';CORN.style.transform=`scale(${lr(1.6,1,cc)})`;CORN.style.opacity=cl(cc*2);
- const qc=EB(sg(t,12.4,12.85));QCH.style.transform=`scale(${qc*(1-.08*Math.max(0,1-Math.abs(t-13.3)/.12))})`;QCH.style.opacity=cl(qc*2);
- if(t>=13.45){BR.style.clipPath=`inset(${lr(598,0,bx)}px ${lr(402-121-170,0,bx)}px ${lr(874-636,0,bx)}px ${lr(121,0,bx)}px round ${lr(19,52,bx)}px)`;}
- LBAR.style.width=(EIO(sg(t,13.9,14.7))*100)+'%';LBAR.style.opacity=1-sg(t,14.7,14.9);
- vis(SKL,t<14.9);SKL.style.opacity=1-sg(t,14.6,14.9);
- PE.forEach((e,i)=>{const k=EOQ(sg(t,14.55+i*.09,15.15+i*.09));e.style.opacity=k;e.style.transform=`translateY(${lr(26,0,k)}px)`;});
- {const k=EOQ(sg(t,14.6,15.4));PHC.style.clipPath=`inset(${lr(30,0,k)}% 0 0 0 round 18px)`;}
- const scr=EIO(sg(t,22.75,23.85));PG.style.transform=`translateY(${-300*scr}px)`;
- PR.forEach((r,i)=>{const a=21.3+i*.45;const u=Math.sin(Math.PI*sg(t,a,a+.8));r.style.transform+=` translateY(${-5*u}px) scale(${1+.025*u})`;r.style.borderColor=u>.05?`rgba(211,175,55,${(.9*u).toFixed(2)})`:'#333';});
- [SH1,SH2].forEach((s,i)=>{const a=24.1+i*1.0;const u=EIO(sg(t,a,a+.35))*(1-EIO(sg(t,a+1.6-i*.6,a+2.0-i*.6)));s.style.transform+=` translateY(${-7*u}px) scale(${1+.04*u})`;s.style.borderColor=u>.05?`rgba(211,175,55,${u.toFixed(2)})`:'#3A3A3A';s.style.boxShadow=`0 ${16*u}px ${36*u}px rgba(0,0,0,${.45*u})`;s.style.zIndex=u>0?2:1;});
- rTouch(T2,t,[[12.6,300,760],[13.3,206,617],[13.55,206,617]],[13.3]);
- if(t>24.5)rTouch(T2,t,[[24.5,330,620],[25.0,240,477],[26.0,240,477]],[25.05]);
- {const g=Math.max(0,1-Math.abs(t-26.9)/.5);BKB.style.boxShadow=g>0?`0 0 0 ${(3*g).toFixed(1)}px rgba(211,175,55,${g.toFixed(2)})`:'none';}
+ const cc=EB(sg(t,11.7,12.1));vis(CORN,t>11.65&&t<13.4);CORN.style.left=(136+hj)+'px';CORN.style.top=(185+hj2)+'px';CORN.style.transform=`scale(${lr(1.6,1,cc)})`;CORN.style.opacity=cl(cc*2);
+ const qc=EB(sg(t,12.15,12.6));QCH.style.transform=`scale(${qc*press(t,13.0)})`;QCH.style.opacity=cl(qc*2);
+ if(t>=13.15){BR.style.clipPath=`inset(${lr(598,0,bx)}px ${lr(402-121-170,0,bx)}px ${lr(874-636,0,bx)}px ${lr(121,0,bx)}px round ${lr(19,52,bx)}px)`;}
+ LBAR.style.width=(EIO(sg(t,13.65,14.3))*100)+'%';LBAR.style.opacity=1-sg(t,14.3,14.45);
+ URL.style.transform=`translateY(${(100*EIO(sg(t,15.2,15.6))).toFixed(1)}px)`;vis(URL,t<15.6);
+ {const k=EOQ(sg(t,14.2,14.85));vis(SKL,k<1);SKL.style.opacity=1-k;PROF.im.style.transform=`translateY(${lr(18,0,k)}px)`;}
+ PRW.forEach((r,i)=>{const a=19.7+i*.4;const u=Math.sin(Math.PI*sg(t,a,a+.8));lift(r,u,.035);});
+ {const u=Math.sin(Math.PI*sg(t,19.3,20.1))*.0;lift(PPH,u);}
+ {const g=Math.sin(Math.PI*sg(t,20.9,21.5));VDB.style.transform=`scale(${(1+.04*g)*press(t,21.6)})`;}
+ pushIn(DOCS,PROF,t,21.75);pushIn(DOCO,DOCS,t,23.45);
+ {const u=EIO(sg(t,22.7,23.0))*(1-EIO(sg(t,23.5,23.8)));lift(DR1,u,.05);DR1.style.background=DR1.style.background;}
+ DOCO.im.style.transform=`translateY(${(-270*EIO(sg(t,24.6,25.5))).toFixed(1)}px)`;
+ {const u=EIO(sg(t,24.0,24.3))*(1-EIO(sg(t,24.6,24.9)));lift(DREP,u,.03);}
+ rTouch(T2,t,[[12.4,300,760],[13.0,206,617],[13.25,206,617]],[13.0]);
+ if(t>20.7)rTouch(T2,t,[[20.8,300,600],[21.6,201,787],[21.85,201,787],[22.75,260,500],[23.3,196,258],[23.55,196,258]],[21.6,23.3]);
  // chips
- FCH.forEach((d,i)=>{const k=EB(sg(t,16.55+i*.4,17.1+i*.4)),o=EI(sg(t,19.65,19.95));vis(d,k>0&&o<1);d.style.transform=`translate(${d._x}px,${d._y+Math.sin(t*1.6+i)*6}px) translate(-50%,-50%) scale(${k*(1-o)}) rotate(${(i?3:-3)*(1-k)+(i?2:-2)}deg)`;});
- // --- hook
- const ho=EI(sg(t,3.0,3.5));vis(HK,ho<1);HK.style.transform=`translateY(${-1350*ho}px)`;HK.style.borderRadius=`0 0 ${60*ho}px ${60*ho}px`;
+ FCH.forEach((d,i)=>{const k=EB(sg(t,15.8+i*.4,16.35+i*.4)),o=EI(sg(t,18.05,18.35));vis(d,k>0&&o<1);d.style.transform=`translate(${d._x}px,${d._y+Math.sin(t*1.6+i)*6}px) translate(-50%,-50%) scale(${k*(1-o)}) rotate(${(i?3:-3)*(1-k)+(i?2:-2)}deg)`;});
+ // ---- hook
+ const ho=EI(sg(t,2.9,3.4));vis(HK,ho<1);HK.style.transform=`translateY(${-1350*ho}px)`;HK.style.borderRadius=`0 0 ${60*ho}px ${60*ho}px`;
  rKin(HK1,t,.12,1.45,.08);rKin(HK2,t,1.62,9,.09);
- BC.forEach((d,i)=>{const [_,__,bg,r0,x0]=BC_[i];const k=EB(sg(t,.15+i*.12,.75+i*.12));const f=sg(t,1.15+i*.09,2.0+i*.09);const fy=f*f*1100,fr=r0+f*f*(i==1?-70:55)*(i==0?1:1);
-  d.style.background=bg;d.style.transform=`translate(${x0-150}px,${lr(1500,880,k)+fy+Math.sin(t*2+i)*6}px) rotate(${lr(r0*3,r0,k)+(fr-r0)}deg)`;vis(d,t<2.4);});
- {const k=EB(sg(t,2.0,2.5));HQR.style.transform=`translateY(${lr(160,0,k)}px) scale(${lr(.6,1,k)})`;HQR.style.opacity=cl(k*1.6);rQR(HQL,sg(t,2.05,2.75));const b=sg(t,2.5,3.1);HBM.style.top=(b*256)+'px';vis(HBM,b>0&&b<1);}
- // --- captions
+ BC.forEach((d,i)=>{const [bg,r0,x0]=BC_[i];const k=EB(sg(t,.15+i*.12,.75+i*.12));const f=sg(t,1.15+i*.09,2.0+i*.09);const fy=f*f*1100,fr=f*f*(i==1?-70:55);
+  d.style.background=bg;d.style.transform=`translate(${x0-150}px,${lr(1500,880,k)+fy+Math.sin(t*2+i)*6}px) rotate(${lr(r0*3,r0,k)+fr}deg)`;vis(d,t<2.4);});
+ {const k=EB(sg(t,2.0,2.5));HQR.style.transform=`translateY(${lr(160,0,k)}px) scale(${lr(.6,1,k)})`;HQR.style.opacity=cl(k*1.6);rQR(HQL,sg(t,2.05,2.7));const b=sg(t,2.45,2.95);HBM.style.top=(b*256)+'px';vis(HBM,b>0&&b<1);}
+ // ---- captions
  CAPS.forEach(c=>{rKin(c.k,t,c.a,c.b,.07);const k=EOQ(sg(t,c.a-.1,c.a+.35)),o=EI(sg(t,c.b,c.b+.3));vis(c.lab,k>0&&o<1);c.lab.style.opacity=k*(1-o);c.lab.style.transform=`translateY(${lr(12,0,k)+lr(0,-20,o)}px)`;});
- TOPF.style.opacity=1;
- // --- end card (wipes up from the bottom)
- const ei=EIO(sg(t,37.85,38.45));vis(END,ei>0);END.style.clipPath=`inset(${lr(100,0,ei)}% 0 0 0 round ${lr(60,0,ei)}px ${lr(60,0,ei)}px 0 0)`;
- {const a=38.4;const mk_=EB(sg(t,a,a+.6));const g=$('eA'),gb=$('eB'),tk=$('eT');
-  g.setAttribute('transform',`translate(${lr(-120,0,mk_)} 0)`);g.style.opacity=cl(mk_*2);gb.setAttribute('transform',`translate(${lr(-120,0,EB(sg(t,a+.1,a+.7)))} 0)`);gb.style.opacity=cl(sg(t,a+.1,a+.35));
+ // ---- end card (wipes up from the bottom)
+ const ei=EIO(sg(t,34.95,35.55));vis(END,ei>0);END.style.clipPath=`inset(${lr(100,0,ei)}% 0 0 0 round ${lr(60,0,ei)}px ${lr(60,0,ei)}px 0 0)`;
+ {const a=35.5;const m_=EB(sg(t,a,a+.6));const g=$('eA'),gb=$('eB'),tk=$('eT');
+  g.setAttribute('transform',`translate(${lr(-120,0,m_)} 0)`);g.style.opacity=cl(m_*2);gb.setAttribute('transform',`translate(${lr(-120,0,EB(sg(t,a+.1,a+.7)))} 0)`);gb.style.opacity=cl(sg(t,a+.1,a+.35));
   const tkk=EB(sg(t,a+.5,a+1.0));tk.setAttribute('transform',`translate(0 ${lr(-500,0,tkk)})`);tk.style.opacity=cl(tkk*3);
   $('ewr').setAttribute('width',EIO(sg(t,a+.8,a+1.5))*1900);}
- rKin(EK,t,39.35,99,.08);EUL.style.width=(EIO(sg(t,40.1,40.7))*(EUL._w||500))+'px';
- {const k=EOQ(sg(t,40.3,40.9));ECT.style.opacity=k;ECT.style.transform=`translateY(${lr(20,0,k)}px)`;const b=EB(sg(t,40.7,41.3));EBT.style.transform=`translateX(-50%) scale(${b*(1+.025*Math.sin(t*3))})`;EBT.style.opacity=cl(b*1.5);}
+ rKin(EK,t,36.35,99,.08);EUL.style.width=(EIO(sg(t,37.1,37.7))*(EUL._w||400))+'px';
 }
-const BC_=[['','','#F5F1E8',-9,330],['','','#EDE6D6',6,560],['','','#FFFFFF',-3,790]];
+const BC_=[['#F5F1E8',-9,330],['#EDE6D6',6,560],['#FFFFFF',-3,790]];
 window.seek=t=>render(t);
-window.ready=async()=>{await document.fonts.ready;{const r=EK._w[2].getBoundingClientRect();EUL._l=r.left;EUL._w=r.width;EUL.style.left=r.left+'px';}const imgs=['cath_lg','c4','kd2','rv2','rv3','c12','c10','c2'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=AVU(n);}));await Promise.all(imgs);render(0);};
+window.ready=async()=>{await document.fonts.ready;{const r=EK._w[4].getBoundingClientRect();EUL._w=r.width;EUL.style.left=r.left+'px';}
+ await Promise.all(['o_dash','o_add','o_qr','o_checking','o_scanned','conn','g_profile','g_docs','g_docopen'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=FIG(n);})));render(0);};
