@@ -1,6 +1,6 @@
 # D10 · Wed 16 Dec 2026, 9:00 AM · PineLeap Page · Your invitation (recap)
 
-Video: `PineLeap-D10-your-invitation.mp4` (1080×1350, 4:5, 27 s, captions burned in, music and light sound effects, no voice-over, dummy data only)
+Video: `PineLeap-D10-your-invitation.mp4` (1080×1350, 4:5, 27 s, captions burned in, your upbeat track and very light sound effects, no voice-over, dummy data only)
 
 ## Caption (ready to copy)
 
