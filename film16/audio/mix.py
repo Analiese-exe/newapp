@@ -6,7 +6,7 @@ src=open(os.path.join(H,'..','index.html')).read(); _m=re.search(r'window\.CUES=
 try: C=json.loads(_m)
 except Exception: C=json.loads(re.sub(r'(\w+):',r'"\1":',_m))
 D=C['duration']; N=int(D*SR); rng=np.random.default_rng(3)
-m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss','5.9','-i',os.path.join(H,'music.mp3'),'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,dtype=np.float32).reshape(-1,2).T[:, :N].copy()
+m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss','7.1','-i',os.path.join(H,'music.mp3'),'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,dtype=np.float32).reshape(-1,2).T[:, :N].copy()
 m[:, -int(2.5*SR):]*=np.linspace(1,0,int(2.5*SR)); m[:, :int(.3*SR)]*=np.linspace(0,1,int(.3*SR))
 vo=np.zeros(N,np.float32); act=np.zeros(N,np.float32)
 for k,at in ([] if C.get('voseg') else C['vo'].items()):

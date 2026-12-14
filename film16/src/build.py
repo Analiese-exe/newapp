@@ -1,11 +1,11 @@
 # Assemble film15/index.html (D08 workflow): CUES + styles + logo + body
 import json,os
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H)
-D=63.5
+D=40.0
 cues={'fps':30,'duration':D,'vo':{},'voT':{},
- 'whoosh':[4.2,13.3,19.2,26.4,32.6,40.0,50.0,56.5],
- 'pop':[27.3,33.6,34.2,34.8,50.45,51.65,52.85,58.4],
- 'ding':[34.95,36.2],'beep':[]}
+ 'whoosh':[3.0,7.0,12.0,16.5,21.0,26.0,32.0,35.5],
+ 'pop':[4.35,4.57,4.79,8.45,9.2,12.65,12.85,13.05,13.5,17.1,21.75,22.2,22.65,32.1,32.85,33.6,37.1],
+ 'ding':[8.35,22.8,23.7],'beep':[]}
 css=open(os.path.join(H,'style.css')).read();logo=open(os.path.join(H,'logo.js')).read()
 body=''.join(open(os.path.join(H,f)).read()+'\n' for f in ['h14.js','head.js','d08.js'])
 html=f'''<!doctype html>
